@@ -111,14 +111,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);}
 .band p{font-size:14px;color:var(--ink);opacity:.8;margin-top:4px;}
 @media (min-width:860px){
   .wrap>section,.wrap>p,.wrap>.band{max-width:1080px;}
-  .wrap .finds{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;}
-  .wrap .finds li{grid-template-columns:1fr;gap:6px;}
-  .wrap .finds li:nth-last-child(2){border-bottom:1px solid var(--line);}
+  .wrap .finds{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;}
+  .wrap .finds li{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);}
   .was-now{max-width:760px;}
-  .wrap .mods{grid-template-columns:repeat(3,1fr);}
-  .wrap .mod.wide{grid-column:auto;}
-  .wrap .shots{grid-template-columns:repeat(2,minmax(0,260px));column-gap:32px;}
-  .wrap .wa-group .mods{grid-template-columns:repeat(2,1fr);}
+  .wrap #prices .mods{grid-template-columns:1fr;max-width:640px;}
   #start{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:start;}
   #start>.eyebrow,#start>h2{grid-column:1/-1;}
   #start .cta{align-self:start;position:sticky;top:24px;}
@@ -255,7 +251,6 @@ CTR 1,9% · клик $0,07
     <ul class="finds">
       <li><span class="num">Карта</span><div><h3>Менеджер присылал покупателям свою карту</h3><p>Владелец заподозрил, что часть оплат уходит мимо кассы. Теперь бот читает переписку с покупателями и сразу пишет, если в счёте карта не из рабочего списка.</p></div></li>
       <li><span class="num">×2</span><div><h3>Себестоимость в кассе была завышена вдвое</h3><p>Ошибку нашли пересчётом по приходным накладным. Всё это время маржа считалась по неверной цифре.</p></div></li>
-      <li><span class="num">×2,5</span><div><h3>Поставщик поднял цену и не предупредил</h3><p>Касса сравнивает с ценой в карточке товара, а не с прошлой закупкой. Бот сверяет каждую накладную с прошлыми поставками и замечает, если накладную поправили задним числом: что было и что стало.</p></div></li>
       <li><span class="num">8 из 10</span><div><h3>Покупатели приходили один раз и не возвращались</h3><p>Касса этого не показывает, для неё каждый заказ новый. Бот считает повторные покупки и возвращает людей рассылками.</p></div></li>
     </ul>
   </section>
@@ -268,31 +263,8 @@ CTR 1,9% · клик $0,07
   <section id="tabel">
     <span class="eyebrow">Табель</span>
     <h2>Смены, опоздания и график без таблиц</h2>
-    <p class="lead-sm">Мы сделали табель для своего магазина, потому что сами в этом жили. Кто во сколько пришёл, смотрели по камерам. Смены записывали в тетрадку. Сотрудники не понимали, как считается их зарплата. А на составление графика каждый месяц уходили часы.</p>
-    <div class="was-now">
-      <div class="was"><span class="wn-tag">Как обычно</span>
-        <ul>
-          <li>опоздания ищут по камерам</li>
-          <li>смены в тетрадке или в чате</li>
-          <li>зарплату считают руками по формулам</li>
-          <li>на график каждый месяц уходят часы</li>
-        </ul>
-      </div>
-      <div class="now"><span class="wn-tag">С ботом</span>
-        <ul>
-          <li>сотрудник отмечает смену в телеграме, опоздание видно сразу</li>
-          <li>часы за день и неделю бот считает сам</li>
-          <li>зарплата считается из смен, каждый видит, откуда сумма</li>
-          <li>сотрудники сами записываются в график, он приходит на согласование управляющей или собственнику</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note">Касса для табеля не нужна. Экраны ниже настоящие, сотрудники условные.</p>
-    <div class="shots">
-      <figure><img src="img/07-shift.webp" alt="Сотрудник открывает смену, бот пишет время и опоздание" width="390" height="800" loading="lazy"><figcaption><b>Сотрудник</b> отправляет геопозицию, смена открыта. Опоздание бот считает сам. Забыл закрыть смену, бот спросит.</figcaption></figure>
-      <figure><img src="img/08-boss.webp" alt="Управляющая видит, кто на смене, и недельную сводку" width="390" height="800" loading="lazy"><figcaption><b>Владелец</b> одной кнопкой видит, кто на смене и кто опаздывает. По понедельникам сводка часов за неделю.</figcaption></figure>
-    </div>
-      <a class="btn" href="/tabel/">Как работает табель: график, самозапись, зарплата</a>
+    <p class="lead-sm">Мы сделали его для своего магазина: опоздания искали по камерам, смены писали в тетрадку. Теперь сотрудник отмечает смену в телеграме, бот сам считает часы и зарплату, а график на месяц сотрудники составляют сами. Касса не нужна, +30 000 ₸ в месяц.</p>
+      <a class="btn" href="/tabel/">Как работает табель</a>
   </section>
 
   <section id="prices">
@@ -305,41 +277,15 @@ CTR 1,9% · клик $0,07
         <span class="tag">основа · с этого начинают</span>
         <h3>Аналитика</h3>
         <ul>
-          <li>находка недели: каждый понедельник одна находка про ваши деньги, проверенная по кассе</li>
-          <li>отчёт за день, неделю и месяц</li>
-          <li>ответы на вопросы по вашим цифрам</li>
+          <li>каждый понедельник одна находка про ваши деньги, проверенная по кассе</li>
+          <li>отчёт за день, неделю и месяц, ответы на вопросы по вашим цифрам</li>
           <li>контроль закупа и накладных, в том числе правок задним числом</li>
-          <li>реклама в Facebook и Instagram: расход, доля от выручки, какая кампания тратит зря</li>
-          <li>сигнал, если точка затихла или касса не сошлась</li>
+          <li>реклама в Facebook и Instagram: какая кампания тратит зря</li>
         </ul>
         <div class="price"><span><s style="opacity:.6;font-weight:500;font-size:.85em;margin-right:.4em">50 000 ₸</s>19 900 ₸ в месяц<small>подключение бесплатно · первые 7 дней бесплатно</small></span></div>
       </article>
-      <article class="mod">
-        <span class="tag">доп к аналитике · или отдельно, касса не нужна</span>
-        <h3>Табель</h3>
-        <ul>
-          <li>сотрудники отмечают смену в телеграме</li>
-          <li>опоздания видно сразу</li>
-          <li>график на месяц, сотрудники записываются сами</li>
-          <li>зарплата считается без формул</li>
-        </ul>
-        <a class="more" href="/tabel/">Подробнее про табель →</a>
-        <div class="price"><span>+30 000 ₸ в месяц<small>подключение 30 000 ₸</small></span></div>
-      </article>
-      <article class="mod wide">
-        <span class="tag">доп к аналитике · или отдельно, касса не нужна</span>
-        <h3>Рейтинг в 2ГИС</h3>
-        <ul>
-          <li>опрос покупателей после покупки</li>
-          <li>пятёрки ведём оставить отзыв в 2ГИС</li>
-          <li>оценки ниже приходят вам, а не в 2ГИС</li>
-          <li>каждый новый отзыв в 2ГИС сразу в телеграм</li>
-        </ul>
-        <a class="more" href="/otzyvy/">Подробнее про рейтинг →</a>
-        <div class="price"><span>+15 000 ₸ в месяц<small>подключение 15 000 ₸</small></span></div>
-      </article>
     </div>
-    <p class="note">Есть и другие модули: возврат покупателей и разбор переписок в WhatsApp, финдиректор для прибыли за месяц. Расскажем после разбора, когда увидите свои цифры. Аналитика работает с Posiflora, МойСклад и Posterix, табелю и рейтингу касса не нужна.</p>
+    <p class="note">Дополнительно: <a class="more" href="/tabel/">табель</a> +30 000 ₸ и <a class="more" href="/otzyvy/">рейтинг в 2ГИС</a> +15 000 ₸ в месяц, их касса не нужна. Остальные модули расскажем после разбора, когда увидите свои цифры.</p>
   </section>
 
   <section id="start">
