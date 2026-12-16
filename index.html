@@ -8,6 +8,12 @@
 <meta property="og:description" content="Каждый день смотрит в кассу и пишет, где уходят деньги. Бесплатный разбор вашей кассы за 3 дня.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bastyk.kz/">
+<meta property="og:image" content="https://bastyk.kz/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bastyk.kz/">
+<meta name="theme-color" content="#2F6B4F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F6B4F'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' text-anchor='middle' fill='%23fff'%3EБ%3C/text%3E%3C/svg%3E">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}
 /* hero + анимированный телефон */
 .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;}
@@ -16,11 +22,11 @@
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:12px;padding:14px 20px;font:700 15px/1 var(--body);}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
 .cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
-.btn.wa{background:#1FA855;color:#fff;}
-.btn.tg-btn{background:#2A8BD8;color:#fff;}
+.btn.wa{background:#0B7A3E;color:#fff;}
+.btn.tg-btn{background:#1D68A8;color:#fff;}
 .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
 .phone{width:min(330px,88vw);height:600px;background:#151a17;border-radius:42px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;
-  --tg-bg:#dde6d4;--tg-bot:#ffffff;--tg-me:#e1f7cf;--tg-ink:#121a14;--tg-sub:#6d7a71;}
+  --tg-bg:#dde6d4;--tg-bot:#ffffff;--tg-me:#e1f7cf;--tg-ink:#121a14;--tg-sub:#55625a;}
 .ph-top{background:#f6f7f5;border-radius:32px 32px 0 0;padding:14px 14px 10px;display:flex;align-items:center;gap:10px;color:var(--tg-ink);}
 .ph-back{font-size:26px;line-height:1;color:#2A8BD8;width:18px;}
 .ph-title{flex:1;text-align:center;line-height:1.2;}
@@ -31,7 +37,7 @@
 .ph-input{background:#f6f7f5;border-radius:0 0 32px 32px;padding:12px 18px 16px;color:var(--tg-sub);font-size:14px;}
 .m{white-space:pre-line;max-width:86%;padding:8px 11px 16px;border-radius:14px;font:400 13px/1.42 var(--body);color:var(--tg-ink);position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);font-variant-numeric:tabular-nums;flex:none;}
 .m b{font-weight:700;}
-.m i{position:absolute;right:9px;bottom:3px;font:500 10px var(--mono);color:var(--tg-sub);font-style:normal;}
+.m i{position:absolute;right:9px;bottom:3px;font:500 11px var(--mono);color:var(--tg-sub);font-style:normal;}
 .m.bot{background:var(--tg-bot);align-self:flex-start;border-bottom-left-radius:4px;}
 .m.me{background:var(--tg-me);align-self:flex-end;border-bottom-right-radius:4px;}
 .m.alert{box-shadow:inset 3px 0 0 #D0492F,0 1px 1px rgba(0,0,0,.08);}
@@ -98,7 +104,29 @@
   --accent:#7CC39E; --accent-soft:#1E2E25; --warn:#E3866E; color-scheme:dark;
 }
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);}
-.wrap{max-width:760px;margin:0 auto;padding-inline:18px;padding-block:40px 64px;display:flex;flex-direction:column;gap:56px;}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:18px;padding-block:40px 64px;display:flex;flex-direction:column;gap:56px;}
+.wrap>section,.wrap>p{width:100%;max-width:760px;margin-inline:auto;}
+.band{background:var(--accent-soft);border:1px solid var(--accent);border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
+.band strong{font:700 18px/1.3 var(--display);max-width:30ch;}
+.band p{font-size:14px;color:var(--ink);opacity:.8;margin-top:4px;}
+@media (min-width:860px){
+  .wrap>section,.wrap>p,.wrap>.band{max-width:1080px;}
+  .wrap .finds{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;}
+  .wrap .finds li{grid-template-columns:1fr;gap:6px;}
+  .wrap .finds li:nth-last-child(2){border-bottom:1px solid var(--line);}
+  .was-now{max-width:760px;}
+  .wrap .mods{grid-template-columns:repeat(3,1fr);}
+  .wrap .mod.wide{grid-column:auto;}
+  .wrap #prices>.mods>.mod:nth-of-type(4){grid-column:1/-1;}
+  .wrap #prices>.mods>.mod:nth-of-type(4) ul{columns:2;column-gap:32px;}
+  .wrap .wa-group .mods{grid-template-columns:repeat(2,1fr);}
+  #start{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:start;}
+  #start>.eyebrow,#start>h2{grid-column:1/-1;}
+  #start .cta{align-self:start;position:sticky;top:24px;}
+}
+@media (max-width:400px){.proof b{white-space:nowrap;min-width:110px;}}
+.hero h1{font-size:clamp(28px,5.6vw,46px);}
+@media (min-width:860px){.wrap>.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:8px;}.hero-txt{gap:20px;}.proof{max-width:none;}.phone{height:640px;}}
 h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;letter-spacing:-.01em;}
 h1{font-size:clamp(26px,5.4vw,40px);line-height:1.15;}
 h2{font-size:clamp(20px,3.6vw,26px);line-height:1.2;}
@@ -106,6 +134,14 @@ p{margin:0;max-width:62ch;}
 .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
 .hero{display:flex;flex-direction:column;gap:18px;}
 .hero .lead{font-size:18px;color:var(--muted);}
+.proof{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;}
+.proof li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:5px;}
+.proof b{font:700 21px/1.1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;}
+.proof span{font-size:13px;line-height:1.35;color:var(--muted);}
+.proof-more{font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none;align-self:flex-start;}
+.hero-note{font-size:13.5px;line-height:1.45;color:var(--muted);max-width:46ch;}
+.hero-note b{color:var(--ink);font-weight:700;}
+@media (max-width:400px){.proof{grid-template-columns:1fr;}.proof li{flex-direction:row;align-items:baseline;gap:12px;}.proof b{min-width:84px;}}
 .chat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;max-width:440px;}
 .chat .who{font:500 12px/1 var(--mono);color:var(--muted);}
 .chat .msg{font-size:15px;}
@@ -120,7 +156,7 @@ section{display:flex;flex-direction:column;gap:20px;}
 .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
 .mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;}
 .mod.first{border-color:var(--accent);}
-.mod .tag{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.mod .tag{font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted);}
 .mod h3{margin:0;font:700 18px/1.25 var(--display);}
 .mod ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:flex;flex-direction:column;gap:3px;}
 .price{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px;font:500 14px/1.3 var(--mono);font-variant-numeric:tabular-nums;}
@@ -175,7 +211,14 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
       <span class="eyebrow">Бастык · бот для владельца магазина</span>
       <h1>Бот, который каждый день смотрит в вашу кассу и пишет, где уходят деньги</h1>
       <p class="lead">Подключается к кассе, сам считает отчёты, табель и зарплату. Вы задаёте вопрос в телеграме и получаете ответ по своим цифрам.</p>
+      <ul class="proof" aria-label="Что бот нашёл в магазинах">
+        <li><b>×2</b><span>себестоимость в кассе была завышена вдвое</span></li>
+        <li><b>×2,6</b><span>клик в самой дорогой кампании дороже, чем в лучшей</span></li>
+        <li><b>2% → 30%</b><span>заказов с карточкой клиента за год</span></li>
+      </ul>
+      <a class="proof-more" href="#cases">Все случаи из магазинов ↓</a>
       <a class="btn" href="#start">Хочу бесплатный разбор</a>
+      <p class="hero-note" id="hero-note"><b>Бесплатно, за три дня.</b> Ключ только на чтение, в кассе ничего не меняется. Если находки не стоят денег, вы ничего не платите. Работает с Posiflora, МойСклад и Posterix.</p>
     </div>
     <div class="phone-wrap">
       <div class="phone" aria-label="Пример: так бот пишет в группу магазина">
@@ -213,7 +256,7 @@ CTR 1,9% · клик $0,07
     </div>
   </header>
 
-  <section>
+  <section id="cases">
     <span class="eyebrow">Что бот уже нашёл</span>
     <h2>Реальные случаи из магазинов, где он работает</h2>
     <ul class="finds">
@@ -227,6 +270,11 @@ CTR 1,9% · клик $0,07
       <li><span class="num">8 из 10</span><div><h3>Покупатели приходили один раз и не возвращались</h3><p>Касса этого не показывает, для неё каждый заказ новый. Бот считает повторные покупки и возвращает людей рассылками.</p></div></li>
     </ul>
   </section>
+
+  <div class="band" id="band">
+    <div><strong>Покажем то же самое по вашей кассе</strong><p>Бесплатно, за три дня. Ключ только на чтение.</p></div>
+    <a class="btn" href="#start">Хочу бесплатный разбор</a>
+  </div>
 
   <section id="tabel">
     <span class="eyebrow">Табель</span>
@@ -263,6 +311,7 @@ CTR 1,9% · клик $0,07
   <section id="prices">
     <span class="eyebrow">Модули и цены</span>
     <h2>Берёте то, что нужно сейчас, остальное добавляете потом</h2>
+    <p class="note"><b>Начните с аналитики:</b> 19 900 ₸ в месяц, подключение бесплатно, первые 7 дней бесплатно. Остальные модули подключаются позже, по одному.</p>
     <div class="mods">
       <article class="mod hit">
         <span class="badge">★ Главное</span>
@@ -427,6 +476,8 @@ CTR 1,9% · клик $0,07
       cta.rel = 'noopener';
       cta.textContent = 'Хочу месяц бесплатно';
     }
+    var hn = document.getElementById('hero-note');
+    if (hn) hn.innerHTML = '<b>Первые 10 бизнесов: подключение и месяц отчётов бесплатно.</b> Ключ только на чтение, в кассе ничего не меняется. Не понравится, вы ничего не платите. Работает с Posiflora, МойСклад и Posterix.';
     // Цену с рекламы не показываем до того, как человек увидел свои цифры:
     // вместо прайса и разбора — бесплатная неделя отчётов и бесплатное подключение.
     var pr = document.getElementById('prices');
