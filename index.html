@@ -50,16 +50,6 @@
 .js .ph-feed .m.typing.on{display:flex;}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .ph-cap{font:500 12px/1.4 var(--mono);color:var(--muted);margin:0;}
-.phone-wrap{position:relative;isolation:isolate;}
-.phone-wrap::before{content:"";position:absolute;inset:6% -8% 10%;z-index:-1;background:radial-gradient(closest-side,rgba(63,170,112,.30),rgba(63,170,112,0));filter:blur(8px);}
-.phone{transform:rotate(-2.5deg);box-shadow:0 50px 90px -30px rgba(0,0,0,.55),0 0 0 2px #2c332e;}
-.fl{position:absolute;z-index:2;width:min(215px,62%);padding:11px 14px 12px;border-radius:16px;background:#121a15;border:1px solid #3a5a47;color:#f1f5ef;box-shadow:0 22px 40px -12px rgba(0,0,0,.55);font:600 14px/1.3 var(--body);}
-.fl b{display:block;font:800 12px var(--body);letter-spacing:.04em;color:#ff8a7b;margin-bottom:4px;}
-.fl.am b{color:#ffc46b;}
-.fl.f1{left:2px;top:150px;transform:rotate(-5deg);}
-.fl.f2{right:2px;top:330px;transform:rotate(4deg);}
-.fl.f3{left:10px;top:540px;transform:rotate(-3deg);width:min(190px,56%);}
-@media (min-width:860px){.fl.f1{left:-58px}.fl.f2{right:-58px}.fl.f3{left:-40px}}
 @media (prefers-reduced-motion:reduce){.m.typing span{animation:none}}
 
 /* табель: экраны */
@@ -228,9 +218,6 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
       <p class="hero-note" id="hero-note"><b>Бесплатно, за три дня.</b> Ключ только на чтение, в кассе ничего не меняется. Если находки не стоят денег, вы ничего не платите. Работает с Posiflora, МойСклад и Posterix.</p>
     </div>
     <div class="phone-wrap">
-      <div class="fl f1" aria-hidden="true"><b>Накладная</b>Роза 40&nbsp;см: 663&nbsp;₸ (было 323)</div>
-      <div class="fl f2 am" aria-hidden="true"><b>Табель</b>Опоздание 14&nbsp;мин. На смене 3 из 4</div>
-      <div class="fl f3" aria-hidden="true"><b>2ГИС</b>Плохой отзыв, нужен ответ</div>
       <div class="phone" aria-label="Пример: так бот пишет в группу магазина">
         <div class="ph-top"><span class="ph-back">‹</span><div class="ph-title"><b>Отчёты магазина</b><small id="ph-status">бот</small></div><span class="ph-ava">Б</span></div>
         <div class="ph-feed" id="feed">
