@@ -50,6 +50,12 @@
 .js .ph-feed .m.typing.on{display:flex;}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .ph-cap{font:500 12px/1.4 var(--mono);color:var(--muted);margin:0;}
+.real-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;align-items:start;}
+@media (min-width:860px){.real-grid{grid-template-columns:repeat(3,1fr);gap:28px;}}
+.real-grid li{display:flex;flex-direction:column;gap:12px;}
+.real-grid img{display:block;width:100%;max-width:430px;height:auto;margin-inline:auto;border-radius:22px;box-shadow:0 24px 44px -26px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25);}
+.real-grid h3{margin:0 0 4px;font:700 16px/1.35 var(--body);}
+.real-grid p{margin:0;color:var(--muted);font-size:15px;}
 @media (prefers-reduced-motion:reduce){.m.typing span{animation:none}}
 
 /* табель: экраны */
@@ -263,6 +269,17 @@ CTR 1,9% · клик $0,07
     </ul>
     <span class="works-more">Адаптируем под вашу CRM или кассу</span>
   </div>
+
+  <section id="real">
+    <span class="eyebrow">Как это выглядит на деле</span>
+    <h2>Настоящие сообщения бота из чата цветочного магазина</h2>
+    <ul class="real-grid">
+      <li><img src="img/bot-day.png" width="860" height="845" loading="lazy" alt="Утренний отчёт бота за день: выручка, прибыль, маржа, повторные покупатели, рейтинг 2ГИС"><div><h3>Утренний отчёт</h3><p>Выручка, прибыль и маржа за вчера, новые и повторные покупатели, неоплаченные заказы, рейтинг в 2ГИС. Приходит сам каждое утро.</p></div></li>
+      <li><img src="img/bot-week.png" width="860" height="803" loading="lazy" alt="Недельный отчёт бота: выручка, возврат новых клиентов 3%, реклама, списания"><div><h3>Итоги недели</h3><p>Из 713 новых клиентов за 14 дней вернулись 24. Касса этого не показывает, бот считает сам.</p></div></li>
+      <li><img src="img/bot-alerts.png" width="860" height="1075" loading="lazy" alt="Уведомления бота: новый отзыв в 2ГИС, отличный отзыв клиента, изменение данных за закрытый месяц"><div><h3>Тревоги и отзывы</h3><p>Новый отзыв в 2ГИС, оценка клиента, изменившиеся цифры закрытого месяца. Без звонков и таблиц.</p></div></li>
+    </ul>
+    <p class="note">Чат магазина «Ромео Атырау», 9–10 ноября 2026. Текст сообщений настоящий, телефоны и имена клиентов закрыты.</p>
+  </section>
 
   <section id="cases">
     <span class="eyebrow">Что бот уже нашёл</span>
