@@ -60,6 +60,24 @@
 .fl.f2{right:2px;top:330px;transform:rotate(4deg);}
 .fl.f3{left:10px;top:540px;transform:rotate(-3deg);width:min(190px,56%);}
 @media (min-width:860px){.fl.f1{left:-58px}.fl.f2{right:-58px}.fl.f3{left:-40px}}
+/* экраны бота */
+.scr-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;}
+@media (min-width:860px){.scr-grid{grid-template-columns:repeat(3,1fr);gap:28px;}}
+.scr-grid li{display:flex;flex-direction:column;gap:14px;}
+.scr-frame{background:#151a17;border-radius:34px;padding:9px;box-shadow:0 30px 50px -28px rgba(0,0,0,.55),0 0 0 2px #2c332e;max-width:340px;width:100%;margin-inline:auto;}
+.scr-ui{background:#f4f7f4;color:#14201a;border-radius:26px;padding:16px 14px 18px;min-height:250px;font:500 14px/1.35 var(--body);display:flex;flex-direction:column;gap:10px;}
+.scr-hd{display:flex;align-items:center;gap:8px;font:800 15px var(--body);}
+.scr-hd i{width:22px;height:22px;border-radius:7px;background:#2f9e6b;display:block;}
+.scr-hd span{margin-left:auto;font:500 12px var(--body);color:#55625a;}
+.scr-row{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #dde6df;border-radius:14px;padding:10px 12px;}
+.scr-row .d{width:11px;height:11px;border-radius:50%;background:#2f9e6b;flex:none;margin-top:5px;}
+.scr-row.bad{background:#fff3f1;border-color:#e9a39a;}.scr-row.bad .d{background:#d9513f;}
+.scr-row small{display:block;font-size:13px;color:#55625a;font-weight:500;}
+.scr-num{font:800 56px/1 var(--display);letter-spacing:-.03em;color:#c4402f;}
+.scr-bar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:#cdd7d0;}
+.scr-bar i{display:block;background:#2f9e6b;width:17%;}
+.scr-cap h3{margin:0 0 4px;font:700 16px/1.35 var(--body);}
+.scr-cap p{margin:0;color:var(--muted);font-size:15px;}
 @media (prefers-reduced-motion:reduce){.m.typing span{animation:none}}
 
 /* табель: экраны */
@@ -276,6 +294,33 @@ CTR 1,9% · клик $0,07
     </ul>
     <span class="works-more">Адаптируем под вашу CRM или кассу</span>
   </div>
+
+  <section id="screens">
+    <span class="eyebrow">Как это выглядит</span>
+    <h2>Три экрана бота, которые владелец видит каждый день</h2>
+    <ul class="scr-grid">
+      <li><div class="scr-frame"><div class="scr-ui" aria-hidden="true">
+        <div class="scr-hd"><i></i>Накладная<span>Поставщик</span></div>
+        <div class="scr-row bad"><span class="d"></span><div><b>Роза 40&nbsp;см: 663&nbsp;₸</b><small>было 323, +105%</small></div></div>
+        <div class="scr-row"><span class="d"></span><div><b>Хризантема: 529&nbsp;₸</b><small>−1%</small></div></div>
+        <div class="scr-row bad"><span class="d"></span><div><b>Цену продажи не меняли</b><small>маржа упала</small></div></div></div></div>
+        <div class="scr-cap"><h3>Накладная</h3><p>Бот сверяет цену каждой позиции с прошлыми поставками и пишет, где закупка подорожала.</p></div></li>
+      <li><div class="scr-frame"><div class="scr-ui" aria-hidden="true">
+        <div class="scr-hd"><i></i>Табель<span>сегодня</span></div>
+        <div class="scr-row bad"><span class="d"></span><div><b>Данияр открыл смену в 09:14</b><small>опоздание 14 мин</small></div></div>
+        <div class="scr-row bad"><span class="d"></span><div><b>Айгерим не отметилась</b><small>на смене 3 из 4</small></div></div>
+        <div class="scr-row"><span class="d"></span><div><b>В зарплату</b><small>ставится сам</small></div></div></div></div>
+        <div class="scr-cap"><h3>Табель</h3><p>Смена открывается в телеграме, опоздание видно сразу, в зарплату всё попадает само.</p></div></li>
+      <li><div class="scr-frame"><div class="scr-ui" aria-hidden="true">
+        <div class="scr-hd"><i></i>Покупатели<span>90 дней</span></div>
+        <div>Купили только один раз</div>
+        <div class="scr-num">83%</div>
+        <div class="scr-bar"><i></i></div>
+        <div>Из 2&nbsp;425 клиентов с карточкой вернулись 413</div></div></div>
+        <div class="scr-cap"><h3>Покупатели</h3><p>Касса считает каждый заказ новым. Бот видит повторные покупки и зовёт людей обратно рассылкой.</p></div></li>
+    </ul>
+    <p class="note">Экраны бота. Цифры из разборов касс наших магазинов и примера переписки.</p>
+  </section>
 
   <section id="cases">
     <span class="eyebrow">Что бот уже нашёл</span>
