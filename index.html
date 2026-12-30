@@ -77,6 +77,23 @@
 .was ul{color:var(--muted);}
 @media (max-width:560px){.was-now{grid-template-columns:1fr;}}
 
+/* чаты: блок доверия */
+.why{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;}
+@media (min-width:860px){.why{grid-template-columns:repeat(3,1fr);gap:16px;}}
+.why li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;display:flex;flex-direction:column;min-width:0;}
+.why .wi{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;}
+.why .wi svg{width:26px;height:26px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.why h3{margin:18px 0 8px;font:700 19px/1.2 var(--display);letter-spacing:-.01em;}
+.why p{color:var(--muted);font-size:15px;margin:0 0 16px;}
+.why .wf{margin-top:auto;min-height:44px;display:flex;align-items:center;font:700 14.5px/1.3 var(--body);}
+.why .wf a{color:var(--accent);text-underline-offset:4px;padding:12px 0;}
+.why .metalogo{height:22px;width:auto;display:block;}
+@media (prefers-color-scheme:dark){.why .metalogo{background:#fff;padding:8px 12px;border-radius:10px;height:38px;}}
+.why .first{background:#234F3B;border-color:#234F3B;color:#fff;}
+.why .first .wi{background:rgba(255,255,255,.14);color:#fff;}
+.why .first p{color:#D5E4DB;}
+.why .first .wf a{color:#fff;}
+
 .mod{position:relative;}
 .mod.hit{border:2px solid var(--accent);box-shadow:0 14px 30px -20px rgba(47,107,79,.55);}
 .badge{position:absolute;top:-12px;right:16px;background:var(--accent);color:var(--bg);font:700 12px/1 var(--body);padding:7px 11px;border-radius:999px;letter-spacing:.02em;}
@@ -305,6 +322,18 @@ CTR 1,9% · клик $0,07
     <h2>Смены, опоздания и график без таблиц</h2>
     <p class="lead-sm">Мы сделали его для своего магазина: опоздания искали по камерам, смены писали в тетрадку. Теперь сотрудник отмечает смену в телеграме, бот сам считает часы и зарплату, а график на месяц сотрудники составляют сами. Касса не нужна, +30 000 ₸ в месяц.</p>
       <a class="btn" href="/tabel/">Как работает табель</a>
+  </section>
+
+  <section id="chats">
+    <span class="eyebrow">Чаты с клиентами</span>
+    <h2>WhatsApp и Instagram магазина в одном окне</h2>
+    <p class="lead-sm">Это отдельный сервис Бастыка: вся команда отвечает клиентам из одного списка, и видно, кто ждёт ответа.</p>
+    <ul class="why">
+      <li class="first"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5.5M11 16.5h5.5"/></svg></span><h3>Сервер в&nbsp;Казахстане</h3><p>Переписка и контакты ваших клиентов хранятся на сервере в Алматы, как требует закон о персональных данных. Мы их не продаём и не используем для своей рекламы.</p><div class="wf"><a href="/privacy/">Политика конфиденциальности</a></div></li>
+      <li><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></svg></span><h3>Напрямую с&nbsp;Meta</h3><p>Мы официальный технологический провайдер Meta. WhatsApp и Instagram подключаем сами, без посредников. Доступ подтверждаете вы и можете отозвать его в любой момент.</p><div class="wf"><img class="metalogo" src="img/meta.svg" alt="Meta" width="110" height="22" loading="lazy"></div></li>
+      <li><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4A7.5 7.5 0 1 1 20 11.5z"/><path d="m9.3 11.7 2.2 2.2 3.8-4"/></svg></span><h3>Подключаем и&nbsp;помогаем</h3><p>Подключаем каналы вместе с вами, программист не нужен. Если будет вопрос, напишите нам.</p><div class="wf"><a href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D1%87%D0%B0%D1%82%D1%8B%20%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA%D0%B5%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></li>
+    </ul>
+    <a class="btn" href="https://app.bastyk.kz/">Посмотреть чаты</a>
   </section>
 
   <section id="prices">
