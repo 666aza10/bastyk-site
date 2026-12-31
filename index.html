@@ -94,7 +94,7 @@
   .cases li { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
   .cases div { padding: 22px 20px 20px; } .cases p { margin-top: 8px; color: var(--muted); font-size: 16px; text-wrap: pretty; }
   /* Примеры на телефоне: карусель с прилипанием, на широком экране остаётся сетка 2 на 2 (31.12.2026) */
-  .dots { display: none; }
+  .dots { display: none; } .dots .arr { display: none; }
   @media (max-width: 759px) {
     .cases { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
              margin-inline: calc(-1 * clamp(16px, 4vw, 32px)); padding: 4px clamp(16px, 4vw, 32px) 8px; scroll-padding-inline: clamp(16px, 4vw, 32px); }
@@ -108,6 +108,19 @@
   .cases img { width: 100%; border-top: 1px solid var(--line); margin-top: auto; }
   .cases .pic { padding: 0; margin-top: auto; background: #EEF2EE; border-top: 1px solid var(--line); flex: 1; display: flex; align-items: center; } .cases .pic img { border: 0; margin: 0 auto; max-width: 440px; }
   @media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; } .cases div { padding: 28px 28px 24px; } .cases .pic { padding: 0; } h3 { font-size: 22px; } }
+  /* на компьютере тоже карусель: две карточки в ряд, листать стрелками, точками или колесом/жестом мыши */
+  @media (min-width: 760px) {
+    .cases { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 0 8px; margin-inline: 0; scroll-padding-inline: 0; }
+    .cases::-webkit-scrollbar { display: none; }
+    .cases li { flex: 0 0 calc(50% - 11px); scroll-snap-align: start; }
+    .dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+    .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; position: relative; transition: background .2s, width .2s; }
+    .dots button::after { content: ""; position: absolute; inset: -12px -6px; }
+    .dots button[aria-current="true"] { background: var(--accent); width: 22px; border-radius: 6px; }
+    .dots button.arr { display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: 18px; line-height: 1; margin-inline: 8px; }
+    .dots button.arr:hover { border-color: var(--accent); }
+    .dots button.arr:disabled { opacity: .35; cursor: default; }
+  }
   .digest { display: grid; gap: 16px; margin-top: 18px; background: #234F3B; color: #fff; border-radius: 22px; padding: 22px 20px; align-items: center; }
   .digest p { color: #D5E4DB; margin-top: 8px; } .digest .tg { background: #fff; color: #121A14; border-radius: 16px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; } .digest .tg b:first-child { color: #1B6FA8; } .digest .r { color: #A2402A; font-weight: 700; }
   @media (min-width: 760px) { .digest { grid-template-columns: 1.3fr 1fr; gap: 40px; padding: 30px 28px; margin-top: 22px; } }
@@ -352,6 +365,15 @@ document.addEventListener("click", function (e) {            // переход �
     б.addEventListener('click', function () { к.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); });
     точки.appendChild(б); кнопки.push(б);
   });
+  function стрелка(знак, назад, подпись) {
+    var б = document.createElement('button'); б.type = 'button'; б.className = 'arr'; б.textContent = знак; б.setAttribute('aria-label', подпись);
+    б.addEventListener('click', function () { лента.scrollBy({ left: (назад ? -1 : 1) * (карты[0].getBoundingClientRect().width + 22), behavior: 'smooth' }); });
+    return б;
+  }
+  var назад = стрелка('←', true, 'Назад'), вперёд = стрелка('→', false, 'Дальше');
+  точки.insertBefore(назад, точки.firstChild); точки.appendChild(вперёд);
+  var отметить0 = отметить;
+  отметить = function () { отметить0(); назад.disabled = лента.scrollLeft <= 2; вперёд.disabled = лента.scrollLeft + лента.clientWidth >= лента.scrollWidth - 2; };
   var т; лента.addEventListener('scroll', function () { clearTimeout(т); т = setTimeout(отметить, 40); }, { passive: true });
   window.addEventListener('resize', отметить); отметить();
 })();
