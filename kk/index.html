@@ -102,6 +102,26 @@
     .dots button::after { content: ""; position: absolute; inset: -12px -6px; }
     .dots button[aria-current="true"] { background: var(--accent); width: 22px; border-radius: 6px; }
   }
+  /* «Знакомо?», «Кому это нужно», сравнение (31.12.2026, черновик на согласование) */
+  .eyebrow { font: 700 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .pains { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .pains li { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 22px 26px; }
+  .pains .big { font: 700 clamp(40px, 6vw, 54px)/1 var(--display); letter-spacing: -.03em; color: var(--warn); }
+  .pains .cap { font-size: 14px; color: var(--muted); margin: 8px 0 18px; }
+  .pains h3 { font-size: 19px; } .pains li > p:last-child { margin-top: 10px; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+  .niches { display: grid; gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .niches li { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 24px; }
+  .niches p { margin-top: 12px; font-size: 16px; text-wrap: pretty; } .niches b { display: block; font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .niches .pain b { color: var(--warn); } .niches .fix b { color: var(--accent); }
+  .cmpwrap { margin-top: 26px; overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); }
+  .cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15.5px; }
+  .cmp th, .cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 500; }
+  .cmp thead th { font-weight: 700; font-size: 14px; color: var(--muted); } .cmp tbody th { font-weight: 700; }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+  .cmp .us { background: var(--accent-soft); font-weight: 700; color: var(--accent-deep); }
+  @media (min-width: 760px) { .niches { grid-template-columns: repeat(2, 1fr); } .pains { grid-template-columns: repeat(2, 1fr); } .pains, .niches { gap: 18px; } }
+  @media (min-width: 1100px) { .niches, .pains { grid-template-columns: repeat(4, 1fr); } .pains .big { font-size: 44px; } }
+  @media (min-width: 760px) { .pains li { padding: 30px 28px 32px; } .niches li { padding: 26px 26px 28px; } }
   .cases img { width: 100%; border-top: 1px solid var(--line); margin-top: auto; }
   .cases .pic { padding: 0; margin-top: auto; background: #EEF2EE; border-top: 1px solid var(--line); flex: 1; display: flex; align-items: center; } .cases .pic img { border: 0; margin: 0 auto; max-width: 440px; }
   @media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; } .cases div { padding: 28px 28px 24px; } .cases .pic { padding: 0; } h3 { font-size: 22px; } }
@@ -218,6 +238,19 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
     </div>
   </section>
 
+  <section class="know" aria-labelledby="know-h">
+    <div class="wrap">
+      <p class="eyebrow">Таныс па?</p>
+      <h2 id="know-h">Тапсырыс хат алмасудан неге кетеді</h2>
+      <ul class="pains">
+        <li><p class="big">3&nbsp;терезе</p><p class="cap">WhatsApp, Instagram және екінші телефон</p><h3>Бірнеше аккаунт, әрқайсысын тексеру керек</h3><p>WhatsApp, Instagram, екінші телефон, ал кейбіреулерде екінші бизнес те өз аккаунттарымен. Менеджер терезелер арасында секіріп, кімнің қайда жазғанын шатастырады. Бастықта барлық нөмірлер мен аккаунттар бір тізімде.</p></li>
+        <li><p class="big">10&nbsp;мин</p><p class="cap">және клиент басқа дүкендерге жазады</p><h3>Бірінші жауап берген тапсырысты алады</h3><p>Әкімші бос емес, түскі үзіліс, демалыс күні, немесе менеджер WhatsApp-та отыр да, Instagram-ға сағатына бір рет кіреді. 10–15 минутта жауап берілмесе, адам басқа екі-үш дүкенге жазып үлгереді. Бастық кім күтіп тұрғанын және қанша минут екенін көрсетеді.</p></li>
+        <li><p class="big">Бұғат</p><p class="cap">нөмір ең қызған күні бұғатталады</p><h3>Бейресми сервис арқылы жаппай жібереді, ал нөмір бұғатталады</h3><p>Мұндай сервистер Meta арқылы қосылмайды. WhatsApp нөмірді бұғаттайды, нөмір қайтарылғанша база мен өтініштер жоғалады, ал бұл мейрам күндері де болады. Бастық Meta арқылы ресми қосылады, бұл мұндай қауіпті азайтады.</p></li>
+        <li><p class="big">?</p><p class="cap">қанша өтініш тапсырысқа айналды</p><h3>Клиенттер қайда жоғалатыны белгісіз</h3><p>Хат алмасу телефондарда жүреді, қорытындыны ешкім санамайды. Таңертең Telegram-ға кешегі сандар келеді.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="alt" id="primery">
     <div class="wrap">
       <h2>Тапсырыс осылай жоғалады</h2>
@@ -230,6 +263,38 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
       </ul>
       <div class="dots" aria-hidden="true"></div>
       <div class="digest"><div><h3>Таңертең кешегі сандар Telegram-ға келеді</h3><p>Қанша өтініш тапсырысқа айналғаны және қаншалықты тез жауап беретініңіз. Конверсия сіздің CRM қосылғанда есептеледі.</p></div><div class="tg"><b>Кеше</b><br>Өтініштер: 40, 38-іне жауап берілді.<br><b>Тапсырысқа конверсия: 35%</b> (40-тан 14)<br><b>Алғашқы жауап: әдетте 6&nbsp;мин</b>, 5 минутта&nbsp;— 41%.<br><span class="r">Жауапсыз: 2 сұрақ.</span></div></div>
+    </div>
+  </section>
+
+  <section class="forwho" aria-labelledby="for-h">
+    <div class="wrap">
+      <h2 id="for-h">Бұл кімге керек</h2>
+      <p class="sub">Клиенттер WhatsApp пен Instagram-ға жазатын және жауапты бір адамнан көп қызметкер беретін барлық жерде.</p>
+      <ul class="niches">
+        <li><h3>Гүлдер мен сыйлықтар</h3><p class="pain"><b>Мәселе</b>Менеджер WhatsApp-та жауап береді, ал Instagram-дағы хабар «Хабарлама сұрауларында» тұтас сағат жатады. Клиент гүл шоғын басқа жерден тапсырды.</p><p class="fix"><b>Шешім</b>WhatsApp пен Instagram бір тізімде: кім күтіп тұрғаны көрінеді, ешбір хабар жоғалмайды.</p></li>
+        <li><h3>Бір дүкендегі екі бизнес</h3><p class="pain"><b>Мәселе</b>Екі телефон, екі Instagram, екі WhatsApp. Қызметкер кімнің клиенті қайда екенін шатастырып, бірдеңе жауапсыз қалады.</p><p class="fix"><b>Шешім</b>Екі бизнестің де барлық нөмірлері мен аккаунттары бір терезеде.</p></li>
+        <li><h3>Мейрамханалар мен жеткізу</h3><p class="pain"><b>Мәселе</b>Чат көп, тапсырыстар WhatsApp пен Instagram арасында жоғалады, екі қызметкер әртүрлі жауап береді.</p><p class="fix"><b>Шешім</b>Бір тізім, чатты кім жүргізіп жатқаны және не уәде етілгені көрінеді.</p></li>
+        <li><h3>Клиникалар мен салондар</h3><p class="pain"><b>Мәселе</b>Әкімші бос емес, адам күтіп, басқа жерге жазылуға кетеді.</p><p class="fix"><b>Шешім</b>Бастық жауапсыз чаттар туралы еске салады, кешегі қорытынды Telegram-ға келеді.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <h2 id="cmp-h">Телефондағы хат алмасудан айырмашылығы</h2>
+      <p class="sub">Тек фактілер, дақпырт жоқ.</p>
+      <div class="cmpwrap"><table class="cmp">
+        <thead><tr><th></th><th>Жеке WhatsApp</th><th>WhatsApp Business (қосымша)</th><th class="us">Бастық</th></tr></thead>
+        <tbody>
+          <tr><th>Қанша қызметкер жауап береді</th><td>Бір адам</td><td>Телефон және 4 құрылғыға дейін</td><td class="us">Бүкіл команда</td></tr>
+          <tr><th>Екі нөмір немесе екі бизнес</th><td>Екі телефон</td><td>Екі қосымша</td><td class="us">Бір терезе</td></tr>
+          <tr><th>Instagram және Telegram сол терезеде</th><td>Жоқ</td><td>Жоқ</td><td class="us">Иә</td></tr>
+          <tr><th>Кім жауап күтіп тұрғаны көрінеді</th><td>Жоқ</td><td>Жоқ</td><td class="us">Иә, күту минуттарымен</td></tr>
+          <tr><th>Әріптестерге жазбалар</th><td>Жоқ</td><td>Жоқ</td><td class="us">Иә, клиент көрмейді</td></tr>
+          <tr><th>Қызметкер кетті</th><td>Хат алмасу онда қалады</td><td>Хат алмасу онда қалады</td><td class="us">Чаттар өзіңізде қалады</td></tr>
+          <tr><th>Кешегі қорытынды</th><td>Жоқ</td><td>Жоқ</td><td class="us">Таңертең Telegram-да</td></tr>
+          <tr><th>Деректер қайда сақталады</th><td>Телефонда</td><td>Телефонда және WhatsApp-та</td><td class="us">Алматыдағы сервер</td></tr>
+        </tbody></table></div>
     </div>
   </section>
 
@@ -275,6 +340,8 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
     <div class="wrap">
       <h2>Сұрақтар</h2>
       <div class="faq">
+        <details open><summary>Телефондағы WhatsApp жұмысын тоқтата ма?</summary><p>Жоқ. Нөмір телефондағы WhatsApp Business қосымшасында қалады: жауапты сол жерден де, Бастықтан да беруге болады, бүкіл хат алмасу екі жерде де көрінеді. Қоңыраулар, топтар және мәртебелер телефонда қалады. Қосылу қосымшаны жоймайды, телефондағы чаттар орнында тұрады.</p></details>
+        <details><summary>Meta-да бизнесті верификациялау керек пе?</summary><p>Өздері жазған клиенттерге жауап беру үшін қажет емес. Базаға жаппай жіберу үшін верификациясыз Meta тәулігіне 250 адамға дейін жазуға рұқсат береді, верификациядан кейін лимит өседі: 1&nbsp;000-нан шектеусізге дейін. Үлкен жіберулер керек болса, оны қалай өту керегін бірге анықтауға көмектесеміз.</p></details>
         <details><summary>Қосылу үшін не керек?</summary><p>WhatsApp Business-тегі нөмір және Facebook аккаунты. Кәдімгі WhatsApp-ты алдымен Business-ке көшіріңіз. Instagram үшін Facebook парақшасы бар кәсіби аккаунт қажет. Нөмір басқа сервиске қосулы тұрса, бізге алдын ала айтыңыз.</p></details>
         <details><summary>Телефонда ғана не қалады?</summary><p>Топтар, қоңыраулар, мәртебелер және клиент Windows-қа арналған WhatsApp-тан жіберген хабарлар.</p></details>
         <details><summary>Клиентке қашан жазуға болады?</summary><p>Оның соңғы хабарынан кейін бір тәулік ішінде, бұл Meta-ның ережесі. Кейін WhatsApp-та мақұлданған үлгіні жіберуге болады.</p></details>
