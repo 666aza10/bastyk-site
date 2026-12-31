@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Бот, который каждый день смотрит в кассу магазина и пишет владельцу, где уходят деньги. Табель, аналитика, возврат покупателей.">
-<meta property="og:title" content="Бастык. Бот для владельца магазина">
-<meta property="og:description" content="Каждый день смотрит в кассу и пишет, где уходят деньги. Бесплатный разбор вашей кассы за 3 дня.">
+<meta name="description" content="Бастык подключает WhatsApp, Instagram и Telegram вашей компании к одному окну чатов. Рассылки, API, окно внутри вашей CRM. Данные хранятся в Казахстане. 7 дней пробный период.">
+<meta property="og:title" content="Бастык. WhatsApp, Instagram и Telegram в одном окне">
+<meta property="og:description" content="Подключаем ваши каналы к общему окну чатов. Подключение бесплатно, 7 дней пробный период, данные в Казахстане.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bastyk.kz/">
 <meta property="og:image" content="https://bastyk.kz/img/og.jpg">
@@ -14,104 +14,18 @@
 <link rel="canonical" href="https://bastyk.kz/">
 <meta name="theme-color" content="#2F6B4F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F6B4F'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' text-anchor='middle' fill='%23fff'%3EБ%3C/text%3E%3C/svg%3E">
-<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}
-/* hero + анимированный телефон */
-.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;}
-.hero-txt{display:flex;flex-direction:column;gap:18px;}
-@media (min-width:860px){.hero{grid-template-columns:1.1fr .9fr;gap:48px;}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:12px;padding:14px 20px;font:700 15px/1 var(--body);}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
-.cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
-.btn.wa{background:#0B7A3E;color:#fff;}
-.btn.tg-btn{background:#1D68A8;color:#fff;}
-.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
-.phone{width:min(330px,88vw);height:600px;background:#151a17;border-radius:42px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;
-  --tg-bg:#dde6d4;--tg-bot:#ffffff;--tg-me:#e1f7cf;--tg-ink:#121a14;--tg-sub:#55625a;}
-.ph-top{background:#f6f7f5;border-radius:32px 32px 0 0;padding:14px 14px 10px;display:flex;align-items:center;gap:10px;color:var(--tg-ink);}
-.ph-back{font-size:26px;line-height:1;color:#2A8BD8;width:18px;}
-.ph-title{flex:1;text-align:center;line-height:1.2;}
-.ph-title b{display:block;font:700 15px var(--body);}
-.ph-title small{font-size:12px;color:var(--tg-sub);}
-.ph-ava{width:34px;height:34px;border-radius:50%;background:#2F6B4F;color:#fff;display:grid;place-items:center;font:700 14px var(--display);}
-.ph-feed{flex:1 1 0;min-height:0;overflow:hidden;background:var(--tg-bg);display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px 10px 12px;}
-.ph-input{background:#f6f7f5;border-radius:0 0 32px 32px;padding:12px 18px 16px;color:var(--tg-sub);font-size:14px;}
-.m{white-space:pre-line;max-width:86%;padding:8px 11px 16px;border-radius:14px;font:400 13px/1.42 var(--body);color:var(--tg-ink);position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);font-variant-numeric:tabular-nums;flex:none;}
-.m b{font-weight:700;}
-.m i{position:absolute;right:9px;bottom:3px;font:500 11px var(--mono);color:var(--tg-sub);font-style:normal;}
-.m.bot{background:var(--tg-bot);align-self:flex-start;border-bottom-left-radius:4px;}
-.m.me{background:var(--tg-me);align-self:flex-end;border-bottom-right-radius:4px;}
-.m.alert{box-shadow:inset 3px 0 0 #D0492F,0 1px 1px rgba(0,0,0,.08);}
-.m.typing{padding:10px 14px;gap:4px;display:none;}
-.m.typing span{width:7px;height:7px;border-radius:50%;background:#9aa69e;animation:dot 1s infinite;}
-.m.typing span:nth-child(2){animation-delay:.15s}.m.typing span:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.js .ph-feed .m{display:none;}
-.js .ph-feed .m.on{display:block;animation:pop .35s ease-out;}
-.js .ph-feed .m.typing.on{display:flex;}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.ph-cap{font:500 12px/1.4 var(--mono);color:var(--muted);margin:0;}
-.real-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;align-items:start;}
-@media (min-width:860px){.real-grid{grid-template-columns:repeat(3,1fr);gap:28px;}}
-.real-grid li{display:flex;flex-direction:column;gap:12px;}
-.real-grid img{display:block;width:100%;max-width:430px;height:auto;margin-inline:auto;border-radius:22px;box-shadow:0 24px 44px -26px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25);}
-.real-grid h3{margin:0 0 4px;font:700 16px/1.35 var(--body);}
-.real-grid p{margin:0;color:var(--muted);font-size:15px;}
-@media (prefers-reduced-motion:reduce){.m.typing span{animation:none}}
-
-/* табель: экраны */
-.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,62%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch;}
-.shots figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;}
-.shots img{display:block;width:100%;height:auto;border-radius:26px;border:7px solid #151a17;background:#151a17;box-shadow:0 18px 30px -22px rgba(0,0,0,.5);}
-.shots figcaption{font-size:14px;line-height:1.45;color:var(--muted);}
-.shots figcaption b{color:var(--ink);}
-@media (min-width:700px){.shots{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible;}}
-
-.lead-sm{font-size:16.5px;line-height:1.6;max-width:64ch;}
-.was-now{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.was-now > div{border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;}
-.was{background:var(--surface);border:1px solid var(--line);}
-.now{background:var(--accent-soft);border:1px solid var(--accent);}
-.wn-tag{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
-.now .wn-tag{color:var(--accent);}
-.was-now ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px;}
-.was ul{color:var(--muted);}
-@media (max-width:560px){.was-now{grid-template-columns:1fr;}}
-
-/* чаты: блок доверия */
-.why{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;}
-@media (min-width:860px){.why{grid-template-columns:repeat(3,1fr);gap:16px;}}
-.why li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;display:flex;flex-direction:column;min-width:0;}
-.why .wi{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;}
-.why .wi svg{width:26px;height:26px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-.why h3{margin:18px 0 8px;font:700 19px/1.2 var(--display);letter-spacing:-.01em;}
-.why p{color:var(--muted);font-size:15px;margin:0 0 16px;}
-.why .wf{margin-top:auto;min-height:44px;display:flex;align-items:center;font:700 14.5px/1.3 var(--body);}
-.why .wf a{color:var(--accent);text-underline-offset:4px;padding:12px 0;}
-.why .metalogo{height:22px;width:auto;display:block;}
-@media (prefers-color-scheme:dark){.why .metalogo{background:#fff;padding:8px 12px;border-radius:10px;height:38px;}}
-.why .first{background:#234F3B;border-color:#234F3B;color:#fff;}
-.why .first .wi{background:rgba(255,255,255,.14);color:#fff;}
-.why .first p{color:#D5E4DB;}
-.why .first .wf a{color:#fff;}
-
-.mod{position:relative;}
-.mod.hit{border:2px solid var(--accent);box-shadow:0 14px 30px -20px rgba(47,107,79,.55);}
-.badge{position:absolute;top:-12px;right:16px;background:var(--accent);color:var(--bg);font:700 12px/1 var(--body);padding:7px 11px;border-radius:999px;letter-spacing:.02em;}
-.wa-group{border:1px dashed var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;background:color-mix(in srgb,var(--surface) 50%,transparent);}
-.wa-head{display:flex;flex-direction:column;gap:6px;}
-.wa-head p{font-size:14px;color:var(--muted);}
-.wa-head .tag{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--warn);}
-.more{font-weight:700;font-size:14.5px;color:var(--accent);text-decoration:none;}
-.mod.wide{grid-column:1/-1;}
-</style>
-<title>Бастык для магазина</title>
+<title>Бастык: WhatsApp, Instagram и Telegram в одном окне</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
 :root{
   --bg:#F5F7F4; --surface:#FFFFFF; --ink:#18211C; --muted:#5B6760; --line:#DDE3DE;
-  --accent:#2F6B4F; --accent-soft:#E3EEE7; --warn:#B4492F;
+  --accent:#2F6B4F; --accent-soft:#E3EEE7; --warn:#B4492F; --deep:#234F3B;
+  --wa:#0B7A3E; --ig:#A6336B; --tg:#1D68A8;
   --display:"Unbounded", "Arial Black", sans-serif;
   --body:"Manrope", "Segoe UI", Arial, sans-serif;
   --mono:"JetBrains Mono", Consolas, monospace;
@@ -119,101 +33,162 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#111613; --surface:#18201B; --ink:#E8EEE9; --muted:#9AA79F; --line:#2A352E;
-    --accent:#7CC39E; --accent-soft:#1E2E25; --warn:#E3866E; color-scheme:dark;
+    --accent:#7CC39E; --accent-soft:#1E2E25; --warn:#E3866E; --deep:#1E2E25; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111613; --surface:#18201B; --ink:#E8EEE9; --muted:#9AA79F; --line:#2A352E;
-  --accent:#7CC39E; --accent-soft:#1E2E25; --warn:#E3866E; color-scheme:dark;
+  --accent:#7CC39E; --accent-soft:#1E2E25; --warn:#E3866E; --deep:#1E2E25; color-scheme:dark;
 }
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);}
-.wrap{max-width:1080px;margin:0 auto;padding-inline:18px;padding-block:40px 64px;display:flex;flex-direction:column;gap:56px;}
-.wrap>section,.wrap>p{width:100%;max-width:760px;margin-inline:auto;}
-.works{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;border-block:1px solid var(--line);padding-block:18px;}
-.works-lbl{font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted);}
-.works ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px;}
-.works li{font:700 15px/1 var(--display);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 16px;}
-.works li.lg{display:flex;align-items:center;padding:10px 16px;background:#fff;}
-.works li.lg.dark{background:#111613;border-color:#111613;}
-.works li.lg img{display:block;height:22px;width:auto;max-width:none;}
-.works-more{font:700 14px/1.3 var(--body);color:var(--accent);}
-.band{background:var(--accent-soft);border:1px solid var(--accent);border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;}
-.band strong{font:700 18px/1.3 var(--display);max-width:30ch;}
-.band p{font-size:14px;color:var(--ink);opacity:.8;margin-top:4px;}
-@media (min-width:860px){
-  .wrap>section,.wrap>p,.wrap>.band{max-width:1080px;}
-  .wrap .finds{display:grid;grid-template-columns:repeat(2,1fr);column-gap:48px;}
-  .wrap .finds li{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);}
-  .was-now{max-width:760px;}
-  .wrap #prices .mods{grid-template-columns:1fr;max-width:640px;}
-  #start{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:start;}
-  #start>.eyebrow,#start>h2{grid-column:1/-1;}
-  #start .cta{align-self:start;position:sticky;top:24px;}
-}
-@media (max-width:400px){.proof b{white-space:nowrap;min-width:110px;}}
-.hero h1{font-size:clamp(28px,5.6vw,46px);}
-@media (min-width:860px){.wrap>.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:8px;}.hero-txt{gap:20px;}.proof{max-width:none;}.phone{height:640px;}}
-h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;letter-spacing:-.01em;}
-h1{font-size:clamp(26px,5.4vw,40px);line-height:1.15;}
-h2{font-size:clamp(20px,3.6vw,26px);line-height:1.2;}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;letter-spacing:-.01em;}
+h1{font-size:clamp(27px,7vw,46px);line-height:1.12;}
+h2{font-size:clamp(22px,4.6vw,32px);line-height:1.18;}
 p{margin:0;max-width:62ch;}
-.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
-.hero{display:flex;flex-direction:column;gap:18px;}
-.hero .lead{font-size:18px;color:var(--muted);}
-.proof{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;}
-.proof li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:5px;}
-.proof b{font:700 21px/1.1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;}
-.proof span{font-size:13px;line-height:1.35;color:var(--muted);}
-.proof-more{font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none;align-self:flex-start;}
-.hero-note{font-size:13.5px;line-height:1.45;color:var(--muted);max-width:46ch;}
-.hero-note b{color:var(--ink);font-weight:700;}
-@media (max-width:400px){.proof{grid-template-columns:1fr;}.proof li{flex-direction:row;align-items:baseline;gap:12px;}.proof b{min-width:84px;}}
-.chat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;max-width:440px;}
-.chat .who{font:500 12px/1 var(--mono);color:var(--muted);}
-.chat .msg{font-size:15px;}
-.chat .msg b{color:var(--warn);}
-section{display:flex;flex-direction:column;gap:20px;}
-.finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
-.finds li{display:grid;grid-template-columns:118px 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--line);align-items:baseline;}
-.finds li:last-child{border-bottom:1px solid var(--line);}
-.num{font:700 22px/1.1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;}
-.finds h3{margin:0 0 4px;font:700 16px/1.35 var(--body);}
-.finds p{color:var(--muted);font-size:15px;}
-.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-.mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;}
-.mod.first{border-color:var(--accent);}
-.mod .tag{font:500 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted);}
-.mod h3{margin:0;font:700 18px/1.25 var(--display);}
-.mod ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:flex;flex-direction:column;gap:3px;}
-.price{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px;font:500 14px/1.3 var(--mono);font-variant-numeric:tabular-nums;}
-.price span:last-child{color:var(--ink);font-weight:500;}
-.price small{display:block;color:var(--muted);font:400 12px/1.3 var(--body);}
-.bundle{background:var(--accent);color:var(--bg);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;}
-.bundle h3{margin:0;font:700 18px/1.25 var(--display);}
-.bundle p{font-size:14.5px;opacity:.9;}
-.bundle .big{font:700 22px/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;}
-.bundle .big s{opacity:.6;font-weight:500;font-size:15px;margin-left:6px;}
+a{color:var(--accent);text-underline-offset:3px;}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:18px;padding-block:28px 40px;display:flex;flex-direction:column;gap:72px;}
+section{display:flex;flex-direction:column;gap:22px;}
+.lead{font-size:18px;color:var(--muted);max-width:52ch;}
 .note{font-size:14px;color:var(--muted);}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s;}
-.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;counter-increment:s;}
-.steps li::before{content:counter(s);font:700 16px/40px var(--display);text-align:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);}
-.steps h3{margin:8px 0 2px;font:700 16px/1.3 var(--body);}
-.steps p{color:var(--muted);font-size:15px;}
-.cta{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;}
-.cta strong{font:700 18px/1.3 var(--display);}
-.tg{background:var(--accent-soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:460px;}
-.tg-head{display:flex;gap:10px;align-items:center;padding-bottom:6px;}
-.tg-head .ava{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font:700 14px var(--display);}
-.tg-head b{display:block;font-size:14.5px;}
-.tg-head small{color:var(--muted);font-size:12px;}
-.bubble{background:var(--surface);border-radius:4px 14px 14px 14px;padding:10px 12px 18px;white-space:pre-line;font-size:14px;line-height:1.5;position:relative;font-variant-numeric:tabular-nums;}
-.bubble.alert{border-left:3px solid var(--warn);}
-.bubble .m{font-style:normal;color:var(--muted);letter-spacing:.05em;}
-.bubble .time{position:absolute;right:10px;bottom:4px;font:500 11px var(--mono);color:var(--muted);}
-@media (max-width:560px){
-  .mods{grid-template-columns:1fr;}
-  .finds li{grid-template-columns:1fr;gap:6px;}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--surface);text-decoration:none;border-radius:12px;padding:16px 24px;min-height:52px;font:700 16px/1 var(--body);border:2px solid var(--accent);transition:transform .15s;}
+.btn:hover{transform:translateY(-1px);}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+.btn.ghost{background:transparent;color:var(--accent);}
+.btn.wa{background:#0B7A3E;border-color:#0B7A3E;color:#fff;}
+.btn.tg-btn{background:#1D68A8;border-color:#1D68A8;color:#fff;}
+.cta-btns{display:flex;flex-wrap:wrap;gap:10px;}
+.cta-btns .btn{flex:1 1 200px;}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;}
+.hero-txt{display:flex;flex-direction:column;gap:20px;}
+.hero .cta-btns .btn{flex:0 1 auto;}
+.pains{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.pains li{font:700 17px/1.3 var(--body);padding-left:16px;border-left:4px solid var(--warn);}
+.facts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;}
+.facts li{display:flex;flex-direction:column;gap:4px;}
+.facts b{font:700 clamp(15px,4.4vw,28px)/1.1 var(--display);white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums;}
+.facts span{font-size:13px;line-height:1.35;color:var(--muted);}
+@media (min-width:900px){
+  .hero{grid-template-columns:1.05fr .95fr;gap:56px;min-height:620px;}
+  .wrap{padding-block:44px 56px;}
 }
+
+/* окно чатов (иллюстрация) */
+.win{background:#151a17;color:#E8EEE9;border-radius:22px;box-shadow:0 36px 64px -34px rgba(0,0,0,.6);overflow:hidden;font-size:14px;}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1d2520;border-bottom:1px solid #2A352E;}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#3a4640;display:block;}
+.win-bar b{margin-left:8px;font:500 12px var(--mono);color:#9AA79F;letter-spacing:.04em;}
+.win-tabs{display:flex;gap:6px;padding:12px 14px 4px;flex-wrap:wrap;}
+.win-tabs span{font:700 12px/1 var(--body);padding:7px 11px;border-radius:999px;background:#242e28;color:#B8C4BC;}
+.win-tabs span.on{background:#7CC39E;color:#11201a;}
+.dlg{list-style:none;margin:0;padding:6px 8px 10px;display:flex;flex-direction:column;}
+.dlg li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 10px;border-radius:12px;}
+.dlg li.sel{background:#232d27;}
+.ch{font:700 11px/1 var(--mono);padding:6px 8px;border-radius:7px;color:#fff;min-width:38px;text-align:center;letter-spacing:.04em;}
+.ch.wa{background:#0B7A3E}.ch.ig{background:#A6336B}.ch.tg{background:#1D68A8}
+.dlg .tx{min-width:0;}
+.dlg .tx b{display:block;font-weight:700;font-size:14px;}
+.dlg .tx span{display:block;color:#9AA79F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;}
+.dlg .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font:500 11px var(--mono);color:#9AA79F;}
+.lbl{padding:3px 7px;border-radius:6px;background:#2d3a32;color:#C9D6CE;font:500 11px var(--mono);}
+.lbl.new{background:#7CC39E;color:#11201a;}
+.lbl.wait{background:#E3866E;color:#2a0f08;}
+.win-reply{margin:0 14px 14px;padding:12px 14px;border-radius:12px;background:#0f1411;color:#9AA79F;display:flex;justify-content:space-between;gap:10px;font-size:13px;}
+.win-reply b{color:#7CC39E;font-weight:700;white-space:nowrap;}
+.cap{font:500 12px/1.4 var(--mono);color:var(--muted);margin-top:10px;}
+
+/* знакомо */
+.known{list-style:none;margin:0;padding:0;display:grid;gap:0;align-items:start;}
+.known li{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-top:1px solid var(--line);}
+.known li:last-child{border-bottom:1px solid var(--line);}
+.known .n{font:700 22px/1.1 var(--display);color:var(--warn);}
+.known h3{font:700 19px/1.3 var(--body);margin:0 0 4px;letter-spacing:0;}
+.known p{color:var(--muted);}
+@media (min-width:900px){
+  .known{grid-template-columns:repeat(3,1fr);column-gap:36px;}
+  .known li{grid-template-columns:1fr;border-bottom:1px solid var(--line);padding-block:24px;}
+  .known .n{font-size:30px;}
+}
+
+/* платформа */
+.plat{display:grid;grid-template-columns:1fr;gap:12px;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;}
+.card h3{font:700 21px/1.2 var(--display);}
+.card p{color:var(--muted);font-size:15.5px;}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:3px;}
+.card .tag{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);}
+.card.main{background:var(--deep);border-color:var(--deep);color:#fff;}
+.card.main p,.card.main ul{color:#D5E4DB;}
+.card.main .tag{color:#9fd4b5;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chips span{font:700 12px/1 var(--body);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;}
+@media (min-width:900px){
+  .plat{grid-template-columns:repeat(6,1fr);gap:14px;}
+  .card.main{grid-column:span 6;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;padding:36px;}
+  .card.main .head{display:flex;flex-direction:column;gap:12px;}
+  .plat .card.half{grid-column:span 3;}
+  .plat .card.mod{grid-column:span 6;}
+}
+.card.mod{background:var(--accent-soft);border:1px dashed var(--accent);}
+.card.mod .tag{color:var(--accent);}
+.mod-grid{display:grid;grid-template-columns:1fr;gap:18px;}
+.tgmsg{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:14.5px;line-height:1.7;}
+.tgmsg b{display:block;font-size:12px;font:500 12px var(--mono);color:var(--muted);margin-bottom:4px;}
+@media (min-width:900px){.mod-grid{grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;}}
+
+/* шаги */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line);align-items:start;}
+.steps li::before{content:counter(s);font:700 22px/48px var(--display);width:48px;height:48px;text-align:center;border-radius:50%;background:var(--accent);color:var(--surface);}
+.steps h3{font:700 19px/1.3 var(--body);margin:0 0 4px;letter-spacing:0;}
+.steps p{color:var(--muted);}
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:32px;}
+  .steps li{grid-template-columns:1fr;border-top:2px solid var(--ink);padding-top:22px;}
+}
+
+/* для кого */
+.who{display:grid;grid-template-columns:1fr;gap:12px;}
+.who article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;}
+.who h3{font:700 19px/1.2 var(--display);}
+.who .pain,.who .fix{display:flex;flex-direction:column;gap:3px;font-size:15px;}
+.who .pain span,.who .fix span{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;}
+.who .pain span{color:var(--warn);}
+.who .fix span{color:var(--accent);}
+.who .pain{color:var(--muted);}
+@media (min-width:900px){.who{grid-template-columns:repeat(3,1fr);gap:16px;}}
+
+/* тариф */
+.price{background:var(--accent-soft);border:1px solid var(--accent);border-radius:18px;padding:28px 24px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;}
+.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font:700 17px/1.35 var(--body);}
+.price ul li::before{content:"✓ ";color:var(--accent);}
+.price p{max-width:44ch;font-size:15.5px;}
+
+/* вопросы */
+.faq{display:flex;flex-direction:column;}
+.faq details{border-top:1px solid var(--line);}
+.faq details:last-child{border-bottom:1px solid var(--line);}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:700 17px/1.35 var(--body);position:relative;min-height:44px;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font:500 26px/1 var(--mono);color:var(--accent);}
+.faq details[open] summary::after{content:"−";}
+.faq details p{padding:0 0 22px;color:var(--muted);}
+
+/* финал */
+.final{background:var(--deep);color:#fff;border-radius:26px;padding:40px 24px;display:flex;flex-direction:column;gap:20px;}
+.final h2{color:#fff;}
+.final p{color:#D5E4DB;font-size:17px;}
+.final .eyebrow{color:#9fd4b5;}
+.final .cta-btns .btn.try{background:#fff;border-color:#fff;color:var(--deep);}
+@media (min-width:900px){.final{padding:64px 56px;}.final h2{max-width:20ch;}}
+.foot{text-align:center;font-size:13px;margin:0 auto;}
+.wrap>section,.wrap>.final,.wrap>.foot{width:100%;}
+.wrap>.foot{max-width:none;}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 <!-- Meta Pixel (набор данных в бизнесе Bastyk): просмотры и заявки с рекламы -->
 <script>
@@ -234,179 +209,165 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
 
   <header class="hero">
     <div class="hero-txt">
-      <span class="eyebrow">Бастык · бот для владельца магазина</span>
-      <h1>Бот, который каждый день смотрит в вашу кассу и пишет, где уходят деньги</h1>
-      <p class="lead">Подключается к кассе, сам считает отчёты, табель и зарплату. Вы задаёте вопрос в телеграме и получаете ответ по своим цифрам.</p>
-      <a class="btn" href="#start">Хочу бесплатный разбор</a>
-      <p class="hero-note" id="hero-note"><b>Бесплатно, за три дня.</b> Ключ только на чтение, в кассе ничего не меняется. Если находки не стоят денег, вы ничего не платите. Работает с Posiflora, МойСклад и Posterix.</p>
-    </div>
-    <div class="phone-wrap">
-      <div class="phone" aria-label="Пример: так бот пишет в группу магазина">
-        <div class="ph-top"><span class="ph-back">‹</span><div class="ph-title"><b>Отчёты магазина</b><small id="ph-status">бот</small></div><span class="ph-ava">Б</span></div>
-        <div class="ph-feed" id="feed">
-          <div class="m bot"><b>🌹 Магазин · 04.10 (Вс)</b>
-💰 Выручка: 756 450 ₸ 🟢 +4%
-📦 Заказов: 41 · чек 18 450 ₸
-💹 Маржа 40% 🔴 −0,8 п.п.
-📇 С карточкой: 37 из 41
-👥 Повторных 7 из 38
-💸 Не оплачено: 7 заказов<i>09:06</i></div>
-          <div class="m bot"><b>📦 Накладная · Поставщик</b>
-🔴 Роза 40 см: 663 ₸ (было 323, +105%)
-🟢 Хризантема: 529 ₸ (−1%)
-⚠️ Роза подорожала вдвое. Цену продажи не меняли.<i>10:12</i></div>
-          <div class="m bot"><b>⏰ Табель</b>
-Данияр открыл смену в 09:14, опоздание 14 мин.
-На смене 3 из 4: Айгерим не отметилась.<i>10:15</i></div>
-          <div class="m bot"><b>📣 Реклама вчера</b>
-Расход $14,20 · 2,1% от выручки
-CTR 1,9% · клик $0,07
-🔴 «Бюджетные букеты»: клик $0,13, в 2,6 раза дороже «Лизиантуса». Переложить бюджет?<i>11:00</i></div>
-          <div class="m bot"><b>🔎 Находка недели</b>
-Покупатели, которые пришли в августе, вернулись только в 8% случаев. Это 112 человек, которых можно позвать на второй заказ.<i>11:05</i></div>
-          <div class="m me">Сколько списали за сентябрь?<i>12:40</i></div>
-          <div class="m bot">🗑 Списания за сентябрь: 41 200 ₸, это 0,6% выручки. Больше всего роза 40 см и эустома.<i>12:40</i></div>
-          <div class="m bot alert"><b>🚨 2ГИС: плохой отзыв, нужен ответ</b>
-⭐ «Получил совсем не то, что было на фото»<i>18:30</i></div>
-          <div class="m bot typing" id="typing"><span></span><span></span><span></span></div>
-        </div>
-        <div class="ph-input">Сообщение</div>
+      <span class="eyebrow">Бастык · провайдер чатов</span>
+      <h1>WhatsApp, Instagram и Telegram в одном окне. На ваших каналах</h1>
+      <p class="lead">Подключаем ваши номера и страницы к общему окну: вся команда отвечает клиентам из одного места.</p>
+      <ul class="pains">
+        <li>Клиенты пишут, а никто не отвечает?</li>
+        <li>Переписка живёт в телефоне сотрудника?</li>
+      </ul>
+      <div class="cta-btns">
+        <a class="btn" href="#start">Оставить заявку</a>
+        <a class="btn ghost" href="https://app.bastyk.kz/">Попробовать</a>
       </div>
-      <p class="ph-cap">Пример переписки. Цифры условные.</p>
+      <ul class="facts">
+        <li><b>7 дней</b><span>пробный период</span></li>
+        <li><b>1 день</b><span>на подключение</span></li>
+        <li><b>Казахстан</b><span>данные хранятся у нас, в Алматы</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="win" role="img" aria-label="Пример окна чатов: диалоги из WhatsApp, Instagram и Telegram в одном списке">
+        <div class="win-bar"><i></i><i></i><i></i><b>Окно чатов</b></div>
+        <div class="win-tabs"><span class="on">Все</span><span>Мои</span><span>Без ответа</span></div>
+        <ul class="dlg">
+          <li class="sel"><span class="ch wa">WA</span><div class="tx"><b>Клиент · WhatsApp</b><span>Здравствуйте, доставка сегодня есть?</span></div><div class="meta"><span>2 мин</span><span class="lbl new">Новый</span></div></li>
+          <li><span class="ch ig">IG</span><div class="tx"><b>Клиент · Instagram</b><span>Можно записаться на пятницу?</span></div><div class="meta"><span>14 мин</span><span class="lbl wait">Ждёт ответа</span></div></li>
+          <li><span class="ch tg">TG</span><div class="tx"><b>Клиент · Telegram</b><span>Сколько стоит торт на 2 кг?</span></div><div class="meta"><span>1 ч</span><span class="lbl">Заказ</span></div></li>
+        </ul>
+        <div class="win-reply"><span>Ответственный: сотрудник смены</span><b>Быстрый ответ ›</b></div>
+      </div>
+      <p class="cap">Пример окна. Это не реальная переписка.</p>
     </div>
   </header>
 
-  <div class="works" id="works">
-    <span class="works-lbl">Работаем с</span>
-    <ul>
-      <li class="lg dark"><img src="img/crm/posiflora.svg" alt="Posiflora" height="22" loading="lazy"></li>
-      <li class="lg"><img src="img/crm/moysklad.svg" alt="МойСклад" height="22" loading="lazy"></li>
-      <li class="lg dark"><img src="img/crm/posterix.svg" alt="Posterix" height="22" loading="lazy"></li>
-      <li>Любая другая CRM</li>
-    </ul>
-    <span class="works-more">Адаптируем под вашу CRM или кассу</span>
-  </div>
-
-  <section id="real">
-    <span class="eyebrow">Как это выглядит на деле</span>
-    <h2>Настоящие сообщения бота из чатов цветочного магазина</h2>
-    <ul class="real-grid">
-      <li><img src="img/bot-day.png" width="860" height="845" loading="lazy" alt="Утренний отчёт бота за день: выручка, прибыль, маржа, повторные покупатели, рейтинг 2ГИС"><div><h3>Утренний отчёт</h3><p>Выручка, прибыль и маржа за вчера, новые и повторные покупатели, неоплаченные заказы, рейтинг в 2ГИС. Приходит сам каждое утро.</p></div></li>
-      <li><img src="img/bot-week.png" width="860" height="803" loading="lazy" alt="Недельный отчёт бота: выручка, возврат новых клиентов 3%, реклама, списания"><div><h3>Итоги недели</h3><p>Из 713 новых клиентов за 14 дней вернулись 24. Касса этого не показывает, бот считает сам.</p></div></li>
-      <li><img src="img/bot-alerts.png" width="860" height="1075" loading="lazy" alt="Уведомления бота: новый отзыв в 2ГИС, отличный отзыв клиента, изменение данных за закрытый месяц"><div><h3>Тревоги и отзывы</h3><p>Новый отзыв в 2ГИС, оценка клиента, изменившиеся цифры закрытого месяца. Без звонков и таблиц.</p></div></li>
-      <li><img src="img/bot-invoice.png" width="860" height="927" loading="lazy" alt="Разбор накладной ботом: рост цены розы на 117%, итог сходится с бумагой"><div><h3>Накладная по фото</h3><p>Бот читает накладную, сверяет цену каждой позиции с прошлыми поставками и показывает, где закупка подорожала.</p></div></li>
-      <li><img src="img/bot-tabel.png" width="860" height="909" loading="lazy" alt="Табель в телеграме: смена открыта, закрыта автоматически, не вышел на смену"><div><h3>Табель смен</h3><p>Кто не вышел, у кого смена висит открытой, что закрылось само. Всё видно сразу, без таблиц.</p></div></li>
-    </ul>
-    <p class="note">Чаты цветочного магазина, ноябрь–декабрь 2026. Название магазина, телефоны и имена клиентов скрыты.</p>
+  <section id="known">
+    <span class="eyebrow">Знакомо?</span>
+    <h2>Переписка с клиентами разбросана по телефонам</h2>
+    <ol class="known">
+      <li><span class="n">1</span><div><h3>Клиенты ждут ответа</h3><p>Сообщение пришло вечером или в выходной, и его увидели только на следующий день. К тому времени клиент уже купил у других.</p></div></li>
+      <li><span class="n">2</span><div><h3>Переписка в чужом телефоне</h3><p>Уволился сотрудник, и вместе с ним ушла вся история общения и база клиентов.</p></div></li>
+      <li><span class="n">3</span><div><h3>Каналы в разных местах</h3><p>WhatsApp в одном приложении, Instagram в другом, Telegram в третьем. Что-то обязательно теряется.</p></div></li>
+    </ol>
   </section>
 
-  <section id="cases">
-    <span class="eyebrow">Что бот уже нашёл</span>
-    <h2>Что бот нашёл в кассе наших цветочных магазинов</h2>
-    <ul class="finds">
-      <li><span class="num">2,27 млн ₸</span><div><h3>Скидки и бонусы забирают 12% выручки</h3><p>Это в среднем за месяц. Скидка в момент продажи ничего не возвращает, а касса не показывает, сколько она съедает в сумме.</p></div></li>
-      <li><span class="num">268 тыс. ₸</span><div><h3>Поставщик поднял цену на 4 позиции</h3><p>Переплата в месяц при текущем объёме: роза +12%, альстромерия +10%. Бот сверяет цену каждой накладной с прошлыми поставками.</p></div></li>
-      <li><span class="num">518 тыс. ₸</span><div><h3>Списания съедают 3,9% выручки</h3><p>В среднем за месяц, в сентябре до 6,4%. Бот показывает, на каких позициях, чтобы под них резать закуп.</p></div></li>
-      <li><span class="num">83%</span><div><h3>Покупателей купили только один раз</h3><p>Из 2 425 клиентов с карточкой за 90 дней вернулись 413. Касса этого не показывает: для неё каждый заказ новый.</p></div></li>
-    </ul>
-    <p class="note">Цифры из разборов кассы наших магазинов за 90 дней 2026 года, посчитаны по данным кассы.</p>
+  <section id="platform">
+    <span class="eyebrow">Одна платформа вместо нескольких</span>
+    <h2>Всё для общения с клиентами в одном месте</h2>
+    <div class="plat">
+      <article class="card main">
+        <div class="head">
+          <span class="tag">Основа</span>
+          <h3>Окно чатов</h3>
+          <p>Все диалоги в одном списке. Команда отвечает из одного окна, и видно, кто что ведёт.</p>
+          <div class="chips"><span>WhatsApp</span><span>Instagram</span><span>Telegram</span></div>
+        </div>
+        <ul>
+          <li>ответственный за каждый диалог</li>
+          <li>метки и поиск по переписке</li>
+          <li>быстрые ответы и шаблоны</li>
+          <li>напоминания, чтобы не забыть вернуться к клиенту</li>
+        </ul>
+      </article>
+      <article class="card half">
+        <span class="tag">Рассылки</span>
+        <h3>Рассылки и шаблоны</h3>
+        <p>Пишите своим клиентам сразу многим: об акции, новинках, записи. Готовые шаблоны экономят время.</p>
+      </article>
+      <article class="card half">
+        <span class="tag">Для разработчиков</span>
+        <h3>API и окно в вашей CRM</h3>
+        <p>Подключитесь по API или встройте окно чатов внутрь своей CRM, чтобы сотрудники не переключались между системами.</p>
+      </article>
+      <article class="card mod">
+        <div class="mod-grid">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span class="tag">Модуль · Аналитика</span>
+            <h3>Утром цифры за вчера в Telegram</h3>
+            <ul>
+              <li>конверсия в заказ, если подключена CRM</li>
+              <li>скорость первого ответа</li>
+              <li>сколько диалогов осталось без ответа</li>
+            </ul>
+          </div>
+          <div class="tgmsg"><b>Бастык · утренний отчёт</b>Конверсия в заказ<br>Первый ответ: скорость<br>Без ответа: сколько диалогов</div>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <div class="band" id="band">
-    <div><strong>Покажем то же самое по вашей кассе</strong><p>Бесплатно, за три дня. Ключ только на чтение.</p></div>
-    <a class="btn" href="#start">Хочу бесплатный разбор</a>
-  </div>
-
-  <section id="tabel">
-    <span class="eyebrow">Табель</span>
-    <h2>Смены, опоздания и график без таблиц</h2>
-    <p class="lead-sm">Мы сделали его для своего магазина: опоздания искали по камерам, смены писали в тетрадку. Теперь сотрудник отмечает смену в телеграме, бот сам считает часы и зарплату, а график на месяц сотрудники составляют сами. Касса не нужна, +30 000 ₸ в месяц.</p>
-      <a class="btn" href="/tabel/">Как работает табель</a>
+  <section id="steps">
+    <span class="eyebrow">Как это работает</span>
+    <h2>Три шага, на подключение уходит день</h2>
+    <ol class="steps">
+      <li><div><h3>Подключите номер или страницу</h3><p>WhatsApp, Instagram или Telegram. Подключаем вместе с вами, программист не нужен.</p></div></li>
+      <li><div><h3>Пригласите сотрудников</h3><p>Каждый получает свой вход. Вы решаете, кто что видит и кто отвечает.</p></div></li>
+      <li><div><h3>Отвечайте из одного окна</h3><p>Клиент пишет, куда ему удобно. Вы отвечаете в одном месте.</p></div></li>
+    </ol>
   </section>
 
-  <section id="chats">
-    <span class="eyebrow">Чаты с клиентами</span>
-    <h2>WhatsApp и Instagram магазина в одном окне</h2>
-    <p class="lead-sm">Это отдельный сервис Бастыка: вся команда отвечает клиентам из одного списка, и видно, кто ждёт ответа.</p>
-    <ul class="why">
-      <li class="first"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5.5M11 16.5h5.5"/></svg></span><h3>Сервер в&nbsp;Казахстане</h3><p>Переписка и контакты ваших клиентов хранятся на сервере в Алматы, как требует закон о персональных данных. Мы их не продаём и не используем для своей рекламы.</p><div class="wf"><a href="/privacy/">Политика конфиденциальности</a></div></li>
-      <li><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></svg></span><h3>Напрямую с&nbsp;Meta</h3><p>Мы официальный технологический провайдер Meta. WhatsApp и Instagram подключаем сами, без посредников. Доступ подтверждаете вы и можете отозвать его в любой момент.</p><div class="wf"><img class="metalogo" src="img/meta.svg" alt="Meta" width="110" height="22" loading="lazy"></div></li>
-      <li><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4A7.5 7.5 0 1 1 20 11.5z"/><path d="m9.3 11.7 2.2 2.2 3.8-4"/></svg></span><h3>Подключаем и&nbsp;помогаем</h3><p>Подключаем каналы вместе с вами, программист не нужен. Если будет вопрос, напишите нам.</p><div class="wf"><a href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D1%87%D0%B0%D1%82%D1%8B%20%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA%D0%B5%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></li>
-    </ul>
-    <a class="btn" href="https://app.bastyk.kz/">Посмотреть чаты</a>
+  <section id="for">
+    <span class="eyebrow">Для кого</span>
+    <h2>Там, где клиенты пишут в мессенджеры</h2>
+    <div class="who">
+      <article>
+        <h3>Цветы и кондитерская</h3>
+        <p class="pain"><span>Боль</span>Заказы приходят в личные сообщения в разное время, часть теряется.</p>
+        <p class="fix"><span>Как решаем</span>Все заказы в одном списке, у каждого есть ответственный и метка.</p>
+      </article>
+      <article>
+        <h3>Рестораны и доставка</h3>
+        <p class="pain"><span>Боль</span>В часы пик вопросы тонут в потоке, клиент не получает ответ.</p>
+        <p class="fix"><span>Как решаем</span>Видно, кто ждёт ответа. Быстрые ответы закрывают частые вопросы.</p>
+      </article>
+      <article>
+        <h3>Клиники и салоны</h3>
+        <p class="pain"><span>Боль</span>Запись идёт через личные телефоны администраторов.</p>
+        <p class="fix"><span>Как решаем</span>История общения остаётся у компании, напоминания помогают не забыть про клиента.</p>
+      </article>
+    </div>
   </section>
 
   <section id="prices">
-    <span class="eyebrow">Модули и цены</span>
-    <h2>Берёте то, что нужно сейчас, остальное добавляете потом</h2>
-    <p class="note"><b>Начните с аналитики:</b> для первых 10&nbsp;бизнесов 19&nbsp;900&nbsp;₸ в&nbsp;месяц, дальше 50&nbsp;000&nbsp;₸. Подключение бесплатно, первые 7 дней бесплатно.</p>
-    <div class="mods">
-      <article class="mod hit">
-        <span class="badge">★ Главное</span>
-        <span class="tag">основа · с этого начинают</span>
-        <h3>Аналитика</h3>
-        <ul>
-          <li>каждый понедельник одна находка про ваши деньги, проверенная по кассе</li>
-          <li>отчёт за день, неделю и месяц, ответы на вопросы по вашим цифрам</li>
-          <li>контроль закупа и накладных, в том числе правок задним числом</li>
-          <li>реклама в Facebook и Instagram: какая кампания тратит зря</li>
-        </ul>
-        <div class="price"><span><s style="opacity:.6;font-weight:500;font-size:.85em;margin-right:.4em">50 000 ₸</s>19 900 ₸ в месяц<small>для первых 10 бизнесов, потом 50 000 ₸ · подключение бесплатно · первые 7 дней бесплатно</small></span></div>
-      </article>
-    </div>
-    <p class="note">Дополнительно: <a class="more" href="/tabel/">табель</a> +30 000 ₸ и <a class="more" href="/otzyvy/">рейтинг в 2ГИС</a> +15 000 ₸ в месяц, их касса не нужна. Остальные модули расскажем после разбора, когда увидите свои цифры.</p>
-  </section>
-
-  <section id="start">
-    <span class="eyebrow">Как начать</span>
-    <h2>Сначала бесплатный разбор вашей кассы</h2>
-    <ol class="steps">
-      <li><div><h3>Вы даёте ключ доступа к кассе</h3><p>Бот только читает данные и ничего в кассе не меняет. Ваши цифры видим только мы: никому их не показываем и в примерах не используем. Ключ можно отозвать в любой момент.</p></div></li>
-      <li><div><h3>За три дня мы смотрим ваши цифры</h3><p>Закуп, списания, повторные покупки, скидки, работа менеджеров.</p></div></li>
-      <li><div><h3>Показываем три находки про ваши деньги</h3><p>Если они того стоят, подключаем бота. Если нет, вы ничего не платите.</p></div></li>
-    </ol>
-    <div class="cta">
-      <strong>Хотите разбор? Напишите нам</strong>
-      <p class="note">Укажите, какая у вас касса и сколько точек. Ответим в течение дня.</p>
-      <div class="cta-btns">
-        <a class="btn wa" href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%BA%D0%B0%D1%81%D1%81%D1%8B.%20%D0%9A%D0%B0%D1%81%D1%81%D0%B0%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        <a class="btn tg-btn" href="https://t.me/bastyq_bot?start=site" target="_blank" rel="noopener">Написать в Телеграм</a>
-      </div>
+    <span class="eyebrow">Тарифы</span>
+    <h2>Сначала пробуете, потом решаете</h2>
+    <div class="price">
+      <ul>
+        <li>Подключение бесплатно</li>
+        <li>7 дней пробный период</li>
+      </ul>
+      <p>Дальше цена зависит от числа номеров и сотрудников. Назовём её до подключения, чтобы вы заранее знали, сколько это стоит.</p>
     </div>
   </section>
 
-  <p style="text-align:center;font-size:13px;margin:32px 0 8px">Сервис «Бастык» · <a href="/privacy/">Политика конфиденциальности</a></p>
+  <section id="faq">
+    <span class="eyebrow">Частые вопросы</span>
+    <h2>Что обычно спрашивают</h2>
+    <div class="faq">
+      <details><summary>Что можно подключить?</summary><p>WhatsApp, Instagram и Telegram вашей компании. Все диалоги из них попадают в одно окно.</p></details>
+      <details><summary>Останется ли приложение WhatsApp на телефоне?</summary><p>Это зависит от режима подключения. Подскажем при заявке, какой вариант подходит именно вам.</p></details>
+      <details><summary>Где хранятся данные?</summary><p>В Казахстане, на сервере в Алматы. Подробности в <a href="/privacy/">политике конфиденциальности</a>.</p></details>
+      <details><summary>Сколько это стоит?</summary><p>Подключение бесплатно, первые 7 дней пробные. Дальше цена зависит от числа номеров и сотрудников. Назовём её до подключения.</p></details>
+      <details><summary>Можно ли использовать с моей CRM?</summary><p>Да, есть API, а окно чатов можно встроить внутрь вашей CRM. Какие системы вы используете, расскажите в заявке, и мы подскажем, как лучше.</p></details>
+      <details><summary>Нужен ли программист для подключения?</summary><p>Нет. Подключаем каналы вместе с вами. Программист понадобится только для работы по API.</p></details>
+      <details><summary>Можно ли отключиться?</summary><p>Да. Доступ к вашим каналам даёте вы и можете отозвать его в любой момент.</p></details>
+    </div>
+  </section>
+
+  <section class="final" id="start">
+    <span class="eyebrow">Оставить заявку</span>
+    <h2>Подключим ваши каналы за один день</h2>
+    <p>Напишите, какие каналы у вас есть и сколько сотрудников отвечают клиентам. Ответим в течение дня.</p>
+    <div class="cta-btns">
+      <a class="btn wa" href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%87%D0%B0%D1%82%D1%8B%20%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA%D0%B5.%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn tg-btn" href="https://t.me/bastyq_bot?start=site" target="_blank" rel="noopener">Написать в Телеграм</a>
+      <a class="btn try" href="https://app.bastyk.kz/">Попробовать 7 дней</a>
+    </div>
+  </section>
+
+  <p class="foot">Сервис «Бастык» · <a href="/privacy/">Политика конфиденциальности</a></p>
 
 </div>
-<script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var feed = document.getElementById('feed');
-  if (!feed || reduce) return;
-  document.documentElement.classList.add('js');
-  var msgs = [].slice.call(feed.querySelectorAll('.m:not(.typing)'));
-  var typing = document.getElementById('typing');
-  var status = document.getElementById('ph-status');
-  function show(el) { feed.appendChild(el); el.classList.add('on'); }
-  function run() {
-    msgs.forEach(function (m) { m.classList.remove('on'); });
-    var t = 600;
-    msgs.forEach(function (m) {
-      if (m.classList.contains('bot')) {
-        setTimeout(function () { status.textContent = 'печатает…'; show(typing); }, t);
-        t += 1100;
-        setTimeout(function () { typing.classList.remove('on'); status.textContent = 'бот'; show(m); }, t);
-        t += 1900;
-      } else {
-        setTimeout(function () { show(m); }, t);
-        t += 1300;
-      }
-    });
-    setTimeout(run, t + 4000);
-  }
-  run();
-})();
-</script>
 <script>
 (function(){
   // Метка источника с хаба (?from=hub_th и т.п.) уходит в /start бота.
@@ -419,55 +380,9 @@ CTR 1,9% · клик $0,07
 </script>
 <script>
 (function(){
-  // С рекламы (?from=ad_...) ролики говорят про любого владельца, не только магазин:
-  // меняем подпись над заголовком и сам заголовок, остальное как есть.
   var f = new URLSearchParams(location.search).get('from') || '';
+  // С рекламы (?from=ad_...) внизу экрана всегда видна кнопка WhatsApp.
   if (/^ad_/.test(f)) {
-    var eb = document.querySelector('.hero .eyebrow');
-    if (eb) eb.textContent = 'Бастык · бот для владельца бизнеса';
-    var h = document.querySelector('.hero h1');
-    if (h) h.textContent = 'Бот, который каждый день смотрит в вашу кассу и CRM и пишет, где уходят деньги';
-    document.title = 'Бастык для владельца';
-    // Без лишнего шага: кнопка первого экрана сразу открывает бота с меткой,
-    // а внизу экрана всегда видна кнопка WhatsApp.
-    var cta = document.querySelector('.hero .btn[href="#start"]');
-    if (cta) {
-      cta.href = 'https://t.me/bastyq_bot?start=' + f;
-      cta.target = '_blank';
-      cta.rel = 'noopener';
-      cta.textContent = 'Хочу месяц бесплатно';
-    }
-    var hn = document.getElementById('hero-note');
-    if (hn) hn.innerHTML = '<b>Первые 10 бизнесов: подключение и месяц отчётов бесплатно.</b> Ключ только на чтение, в кассе ничего не меняется. Не понравится, вы ничего не платите. Работает с Posiflora, МойСклад и Posterix.';
-    // Цену с рекламы не показываем до того, как человек увидел свои цифры:
-    // вместо прайса и разбора — бесплатная неделя отчётов и бесплатное подключение.
-    var pr = document.getElementById('prices');
-    if (pr) {
-      pr.querySelectorAll('.price, .bundle, .note').forEach(function(el){ el.style.display = 'none'; });
-      var peb = pr.querySelector('.eyebrow');
-      if (peb) peb.textContent = 'Что умеет Бастык';
-      var ph = pr.querySelector('h2');
-      if (ph) ph.textContent = 'Начинают с аналитики, остальное добавляют потом';
-    }
-    var st = document.getElementById('start');
-    if (st) {
-      var sh = st.querySelector('h2');
-      if (sh) sh.textContent = 'Первые 10 бизнесов: месяц бесплатно';
-      var steps = st.querySelectorAll('.steps li');
-      var txt = [
-        ['Вы даёте ключ доступа к кассе', 'Бот только читает данные и ничего в кассе не меняет. Ваши цифры видим только мы. Ключ можно отозвать в любой момент.'],
-        ['Подключаем за один день', 'Подключение бесплатно. Сейчас для первых 10 бизнесов: Posiflora или МойСклад, одна точка.'],
-        ['Месяц бот каждое утро присылает отчёт', 'И показывает, где уходят деньги. Понравится, остаётесь за 19 900 ₸ в месяц. Нет, вы ничего не платите. Взамен попросим честный отзыв.']
-      ];
-      steps.forEach(function(li, i){
-        if (!txt[i]) return;
-        var h3 = li.querySelector('h3'), p = li.querySelector('p');
-        if (h3) h3.textContent = txt[i][0];
-        if (p) p.textContent = txt[i][1];
-      });
-      var cs = st.querySelector('.cta strong');
-      if (cs) cs.textContent = 'Хотите месяц бесплатно? Напишите нам, пока есть места';
-    }
     var wa = document.querySelector('a.btn.wa');
     if (wa) {
       var bar = document.createElement('a');
