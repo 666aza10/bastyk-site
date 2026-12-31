@@ -105,6 +105,26 @@
     .dots button::after { content: ""; position: absolute; inset: -12px -6px; }
     .dots button[aria-current="true"] { background: var(--accent); width: 22px; border-radius: 6px; }
   }
+  /* «Знакомо?», «Кому это нужно», сравнение (31.12.2026, черновик на согласование) */
+  .eyebrow { font: 700 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .pains { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .pains li { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 22px 26px; }
+  .pains .big { font: 700 clamp(40px, 6vw, 54px)/1 var(--display); letter-spacing: -.03em; color: var(--warn); }
+  .pains .cap { font-size: 14px; color: var(--muted); margin: 8px 0 18px; }
+  .pains h3 { font-size: 19px; } .pains li > p:last-child { margin-top: 10px; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+  .niches { display: grid; gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .niches li { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 24px; }
+  .niches p { margin-top: 12px; font-size: 16px; text-wrap: pretty; } .niches b { display: block; font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .niches .pain b { color: var(--warn); } .niches .fix b { color: var(--accent); }
+  .cmpwrap { margin-top: 26px; overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); }
+  .cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15.5px; }
+  .cmp th, .cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 500; }
+  .cmp thead th { font-weight: 700; font-size: 14px; color: var(--muted); } .cmp tbody th { font-weight: 700; }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+  .cmp .us { background: var(--accent-soft); font-weight: 700; color: var(--accent-deep); }
+  @media (min-width: 760px) { .niches { grid-template-columns: repeat(2, 1fr); } .pains { grid-template-columns: repeat(2, 1fr); } .pains, .niches { gap: 18px; } }
+  @media (min-width: 1100px) { .niches, .pains { grid-template-columns: repeat(4, 1fr); } .pains .big { font-size: 44px; } }
+  @media (min-width: 760px) { .pains li { padding: 30px 28px 32px; } .niches li { padding: 26px 26px 28px; } }
   .cases img { width: 100%; border-top: 1px solid var(--line); margin-top: auto; }
   .cases .pic { padding: 0; margin-top: auto; background: #EEF2EE; border-top: 1px solid var(--line); flex: 1; display: flex; align-items: center; } .cases .pic img { border: 0; margin: 0 auto; max-width: 440px; }
   @media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; } .cases div { padding: 28px 28px 24px; } .cases .pic { padding: 0; } h3 { font-size: 22px; } }
@@ -221,6 +241,19 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
     </div>
   </section>
 
+  <section class="know" aria-labelledby="know-h">
+    <div class="wrap">
+      <p class="eyebrow">Знакомо?</p>
+      <h2 id="know-h">Почему заказы уходят из переписки</h2>
+      <ul class="pains">
+        <li><p class="big">3&nbsp;окна</p><p class="cap">WhatsApp, Instagram и второй телефон</p><h3>Несколько аккаунтов, и каждый надо проверять</h3><p>WhatsApp, Instagram, второй телефон, а у кого-то ещё и второй бизнес со своими аккаунтами. Менеджер прыгает между окнами и путает, где кто написал. В Бастыке все номера и аккаунты в одном списке.</p></li>
+        <li><p class="big">10&nbsp;мин</p><p class="cap">и клиент пишет в другие магазины</p><h3>Кто ответил первым, тот и забрал заказ</h3><p>Администратор занят, обед, выходной, или менеджер в WhatsApp, а в Instagram заходит раз в час. Не ответили за 10–15 минут, и человек уже написал в два-три других магазина. Бастык показывает, кто ждёт и сколько минут.</p></li>
+        <li><p class="big">Бан</p><p class="cap">номера в самый горячий день</p><h3>Рассылка через неофициальный сервис, и номер блокируют</h3><p>Такие сервисы подключаются не через Meta. WhatsApp блокирует номер, и вместе с ним пропадают база и заявки, пока номер не вернут, а это бывает в праздники. Бастык подключается официально через Meta, это снижает такой риск.</p></li>
+        <li><p class="big">?</p><p class="cap">сколько обращений стали заказами</p><h3>Непонятно, где теряются клиенты</h3><p>Переписка живёт в телефонах, итогов никто не считает. Утром в Telegram приходят цифры за вчера.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="alt" id="primery">
     <div class="wrap">
       <h2>Так теряются заказы</h2>
@@ -233,6 +266,38 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
       </ul>
       <div class="dots" aria-hidden="true"></div>
       <div class="digest"><div><h3>Утром цифры за&nbsp;вчера приходят в&nbsp;Telegram</h3><p>Сколько обращений стало заказами и как быстро вы отвечаете. Конверсия считается, когда подключена ваша CRM.</p></div><div class="tg"><b>Вчера</b><br>Обращений: 40, ответили 38.<br><b>Конверсия в заказ: 35%</b> (14 из 40)<br><b>Первый ответ: обычно 6&nbsp;мин</b>, за 5 минут&nbsp;— 41%.<br><span class="r">Без ответа: 2 вопроса.</span></div></div>
+    </div>
+  </section>
+
+  <section class="forwho" aria-labelledby="for-h">
+    <div class="wrap">
+      <h2 id="for-h">Кому это нужно</h2>
+      <p class="sub">Везде, где клиенты пишут в WhatsApp и Instagram, а отвечает больше одного человека.</p>
+      <ul class="niches">
+        <li><h3>Цветы и подарки</h3><p class="pain"><b>Боль</b>Менеджер отвечает в WhatsApp, а сообщение в Instagram лежит в «Запросах» целый час. Клиент заказал букет в другом месте.</p><p class="fix"><b>Решение</b>WhatsApp и Instagram в одном списке: видно, кто ждёт, и ни одно сообщение не теряется.</p></li>
+        <li><h3>Два бизнеса в одном магазине</h3><p class="pain"><b>Боль</b>Два телефона, два Instagram, два WhatsApp. Сотрудник путает, где чей клиент, и что-то остаётся без ответа.</p><p class="fix"><b>Решение</b>Все номера и аккаунты обоих бизнесов в одном окне.</p></li>
+        <li><h3>Рестораны и доставка</h3><p class="pain"><b>Боль</b>Чатов много, заказы теряются между WhatsApp и Instagram, двое отвечают по-разному.</p><p class="fix"><b>Решение</b>Один список, видно, кто ведёт чат и что уже обещали.</p></li>
+        <li><h3>Клиники и салоны</h3><p class="pain"><b>Боль</b>Администратор занят, человек ждёт и уходит записываться в другое место.</p><p class="fix"><b>Решение</b>Бастык напоминает о неотвеченных чатах, сводка за вчера приходит в Telegram.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <h2 id="cmp-h">Чем отличается от переписки в телефоне</h2>
+      <p class="sub">Только факты, без громких слов.</p>
+      <div class="cmpwrap"><table class="cmp">
+        <thead><tr><th></th><th>Личный WhatsApp</th><th>WhatsApp Business (приложение)</th><th class="us">Бастык</th></tr></thead>
+        <tbody>
+          <tr><th>Сколько сотрудников отвечает</th><td>Один человек</td><td>Телефон и до 4 устройств</td><td class="us">Вся команда</td></tr>
+          <tr><th>Два номера или два бизнеса</th><td>Два телефона</td><td>Два приложения</td><td class="us">Одно окно</td></tr>
+          <tr><th>Instagram и Telegram в том же окне</th><td>Нет</td><td>Нет</td><td class="us">Да</td></tr>
+          <tr><th>Видно, кто ждёт ответа</th><td>Нет</td><td>Нет</td><td class="us">Да, с минутами ожидания</td></tr>
+          <tr><th>Заметки для коллег</th><td>Нет</td><td>Нет</td><td class="us">Да, клиент их не видит</td></tr>
+          <tr><th>Сотрудник ушёл</th><td>Переписка у него</td><td>Переписка у него</td><td class="us">Чаты остаются у вас</td></tr>
+          <tr><th>Итоги за вчера</th><td>Нет</td><td>Нет</td><td class="us">В Telegram утром</td></tr>
+          <tr><th>Где хранятся данные</th><td>На телефоне</td><td>На телефоне и у WhatsApp</td><td class="us">Сервер в Алматы</td></tr>
+        </tbody></table></div>
     </div>
   </section>
 
@@ -278,6 +343,8 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
     <div class="wrap">
       <h2>Вопросы</h2>
       <div class="faq">
+        <details open><summary>WhatsApp на телефоне перестанет работать?</summary><p>Нет. Номер остаётся в приложении WhatsApp Business на телефоне: отвечать можно и оттуда, и из Бастыка, а вся переписка видна в обоих местах. Звонки, группы и статусы остаются на телефоне. Подключение не удаляет приложение, а чаты на телефоне остаются на месте.</p></details>
+        <details><summary>Нужна ли верификация бизнеса в Meta?</summary><p>Чтобы отвечать клиентам, которые написали сами, не нужна. Для рассылок по базе без верификации Meta разрешает писать до 250 людям в сутки, после верификации лимит растёт, от 1&nbsp;000 до без ограничения. Если нужны большие рассылки, поможем разобраться, как её пройти.</p></details>
         <details><summary>Что нужно для подключения?</summary><p>Номер в WhatsApp Business и аккаунт Facebook. Обычный WhatsApp сначала переведите в Business. Для Instagram нужен профессиональный аккаунт со страницей Facebook. Номер уже в другом сервисе? Скажите заранее.</p></details>
         <details><summary>Что останется только на телефоне?</summary><p>Группы, звонки и статусы, а также сообщения, отправленные клиентом из WhatsApp для Windows.</p></details>
         <details><summary>Когда можно писать клиенту?</summary><p>Сутки после его последнего сообщения, это правило Meta. Позже в WhatsApp можно отправить одобренный шаблон.</p></details>
