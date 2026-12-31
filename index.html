@@ -3,190 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Бастык подключает WhatsApp, Instagram и Telegram вашей компании к одному окну чатов. Рассылки, API, окно внутри вашей CRM. Данные хранятся в Казахстане. 7 дней пробный период.">
-<meta property="og:title" content="Бастык. WhatsApp, Instagram и Telegram в одном окне">
-<meta property="og:description" content="Подключаем ваши каналы к общему окну чатов. Подключение бесплатно, 7 дней пробный период, данные в Казахстане.">
-<meta property="og:type" content="website">
+<title>WhatsApp и Instagram в одном окне: Бастык, Казахстан</title>
+<meta name="description" content="Все чаты компании в одном списке. Видно, кто ждёт ответа и на каком этапе клиент. Итоги дня приходят в Telegram. Первые 7 дней бесплатно.">
+<link rel="alternate" hreflang="kk" href="https://bastyk.kz/kk/">
+<link rel="alternate" hreflang="ru" href="https://bastyk.kz/">
+<meta name="theme-color" content="#2F6B4F">
+<meta property="og:title" content="WhatsApp и Instagram в одном окне: Бастык, Казахстан">
+<meta property="og:description" content="Все чаты компании в одном списке. Видно, кто ждёт ответа и на каком этапе клиент. Итоги дня приходят в Telegram. Первые 7 дней бесплатно.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%23146B54'/%3E%3Crect x='6.8' y='8.6' width='15' height='3.9' rx='1.95' fill='%23fff'/%3E%3Crect x='6.8' y='15.1' width='10.8' height='3.9' rx='1.95' fill='%23DEEAE7'/%3E%3Crect x='6.8' y='21.5' width='6.6' height='3.9' rx='1.95' fill='%23B3CFC8'/%3E%3Ccircle cx='27.6' cy='10.6' r='3.1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>/* человек раньше выбрал казахский: открываем его сразу, до счётчика; по кнопке «Назад» не перекидываем */ try { var nav = performance.getEntriesByType("navigation")[0]; if (localStorage.getItem("bastyk-lang") === "kk" && !(nav && nav.type === "back_forward")) location.replace("/kk/" + location.search + location.hash); } catch (e) {}</script>
+<script>/* по умолчанию светлая тема; тёмная только если человек выбрал её сам */ try { document.documentElement.setAttribute("data-theme", localStorage.getItem("bastyk-theme") === "dark" ? "dark" : "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }</script>
+<style>
+  :root {
+    --bg: #F5F7F4; --surface: #FFFFFF; --ink: #18211C; --muted: #566159; --line: #DDE3DE;
+    --accent: #2F6B4F; --accent-ink: #FFFFFF; --accent-soft: #E3EEE7; --accent-deep: #234F3B;
+    --warn: #A2402A; --warn-soft: #FBEDE8; --chat-bg: #EEF2EE;
+    --wa-bg: #E0F4E8; --wa-ink: #0E7A43; --ig-bg: #FBE3EE; --ig-ink: #B3195F; --tg-bg: #DDEEFB; --tg-ink: #1B6FA8;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --display: "Unbounded", "Segoe UI", system-ui, sans-serif; --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #111613; --surface: #18201B; --ink: #E8EEE9; --muted: #9FACA4; --line: #2A352E;
+    --accent: #7CC39E; --accent-ink: #0F1A14; --accent-soft: #1E2E25; --accent-deep: #A5D8BC;
+    --warn: #E3866E; --warn-soft: #2D1B16; --chat-bg: #141A16;
+    --wa-bg: #16342A; --wa-ink: #6FD39A; --ig-bg: #3A1B2B; --ig-ink: #F08FBC; --tg-bg: #17304A; --tg-ink: #7DBDEB; } }
+  :root[data-theme="dark"] {
+    --bg: #111613; --surface: #18201B; --ink: #E8EEE9; --muted: #9FACA4; --line: #2A352E;
+    --accent: #7CC39E; --accent-ink: #0F1A14; --accent-soft: #1E2E25; --accent-deep: #A5D8BC;
+    --warn: #E3866E; --warn-soft: #2D1B16; --chat-bg: #141A16;
+    --wa-bg: #16342A; --wa-ink: #6FD39A; --ig-bg: #3A1B2B; --ig-ink: #F08FBC; --tg-bg: #17304A; --tg-ink: #7DBDEB;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+
+  header { padding: 18px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 19px var(--display); letter-spacing: -.01em; }
+  .brand svg { width: 34px; height: 34px; display: block; }
+  .topnav { display: none; gap: 24px; } .topnav a { text-decoration: none; font: 600 14.5px var(--body); color: var(--muted); } .topnav a:hover { color: var(--ink); }
+  @media (min-width: 760px) { .topnav { display: flex; } }
+  .hr { display: flex; align-items: center; gap: 14px; }
+  /* язык: оба варианта рядом, нынешний закрашен */
+  .lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .lang a, .lang span { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 30px; padding: 0 8px; border-radius: 8px; font: 700 13.5px/1 var(--body); text-decoration: none; color: var(--muted); }
+  .lang span { background: var(--accent-soft); color: var(--accent-deep); } .lang a:hover { color: var(--ink); } .lang a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 13px 20px; font: 700 15px/1 var(--body); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s; }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .btn-p { background: var(--accent); color: var(--accent-ink); } .btn-p:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -12px rgba(24, 33, 28, .5); }
+  .btn-s { background: var(--surface); color: var(--accent-deep); border-color: var(--line); } .btn-s:hover { border-color: var(--accent); }
+  .btn-sm { padding: 10px 16px; font-size: 14px; }
+  .btn-l { min-height: 54px; padding: 0 30px; font-size: 16.5px; }
+  .more { font: 700 15px/1.3 var(--body); color: var(--accent-deep); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: 11px 6px; }
+
+  section { padding: clamp(44px, 6.5vw, 84px) 0; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h1 { font: 700 clamp(30px, 4.4vw, 48px)/1.08 var(--display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); } h1 span { white-space: nowrap; }
+  @media (max-width: 374px) { h1 { font-size: 27px; } } @media (max-width: 349px) { h1 { font-size: 23.5px; } }
+  h2 { font: 700 clamp(25px, 3.8vw, 38px)/1.12 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  h3 { font: 700 20px/1.22 var(--display); letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .sub { color: var(--muted); margin-top: 10px; font-size: 15.5px; }
+
+  /* первый экран: боль, одна строка, одна кнопка и список ждущих */
+  .hero { padding: clamp(20px, 4vw, 56px) 0 clamp(40px, 6vw, 80px); }
+  .hero .wrap { display: grid; gap: 32px; }
+  .hero .lead { font-size: clamp(17px, 2vw, 20px); line-height: 1.45; color: var(--muted); margin-top: 16px; max-width: 27em; text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 24px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .screen { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 36px 70px -48px rgba(24, 33, 28, .55); }
+  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; } .hero .screen { max-width: 440px; justify-self: end; } }
+
+  /* ситуации */
+  .cases { display: grid; gap: 18px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .cases li { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+  .cases div { padding: 22px 20px 20px; } .cases p { margin-top: 8px; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+  /* Примеры на телефоне: карусель с прилипанием, на широком экране остаётся сетка 2 на 2 (31.12.2026) */
+  .dots { display: none; }
+  @media (max-width: 759px) {
+    .cases { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+             margin-inline: calc(-1 * clamp(16px, 4vw, 32px)); padding: 4px clamp(16px, 4vw, 32px) 8px; scroll-padding-inline: clamp(16px, 4vw, 32px); }
+    .cases::-webkit-scrollbar { display: none; }
+    .cases li { flex: 0 0 86%; scroll-snap-align: start; scroll-snap-stop: always; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+    .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; position: relative; transition: background .2s, width .2s; }
+    .dots button::after { content: ""; position: absolute; inset: -12px -6px; }
+    .dots button[aria-current="true"] { background: var(--accent); width: 22px; border-radius: 6px; }
+  }
+  .cases img { width: 100%; border-top: 1px solid var(--line); margin-top: auto; }
+  .cases .pic { padding: 0; margin-top: auto; background: #EEF2EE; border-top: 1px solid var(--line); flex: 1; display: flex; align-items: center; } .cases .pic img { border: 0; margin: 0 auto; max-width: 440px; }
+  @media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; } .cases div { padding: 28px 28px 24px; } .cases .pic { padding: 0; } h3 { font-size: 22px; } }
+  .digest { display: grid; gap: 16px; margin-top: 18px; background: #234F3B; color: #fff; border-radius: 22px; padding: 22px 20px; align-items: center; }
+  .digest p { color: #D5E4DB; margin-top: 8px; } .digest .tg { background: #fff; color: #121A14; border-radius: 16px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; } .digest .tg b:first-child { color: #1B6FA8; } .digest .r { color: #A2402A; font-weight: 700; }
+  @media (min-width: 760px) { .digest { grid-template-columns: 1.3fr 1fr; gap: 40px; padding: 30px 28px; margin-top: 22px; } }
+
+  /* доверие */
+  .why { display: grid; gap: 14px; padding: 0; margin: 26px 0 0; list-style: none; }
+  .why li { background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; min-width: 0; }
+  .why .top { display: flex; align-items: center; gap: 14px; }
+  .why .wi { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+  .why .wi svg { width: 26px; height: 26px; display: block; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .why p { margin: 12px 0 6px; color: var(--muted); font-size: 15.5px; text-wrap: pretty; }
+  .why .wf { margin-top: auto; min-height: 44px; display: flex; align-items: center; font: 700 14.5px/1.3 var(--body); }
+  .why .wf a { color: var(--accent-deep); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: 12px 0; }
+  .why .metalogo { height: 24px; width: auto; }
+  :root[data-theme="dark"] .why .metalogo { background: #fff; padding: 8px 12px; border-radius: 10px; height: 40px; }
+  .why .first { background: #234F3B; border-color: #234F3B; color: #fff; } .why .first .wi { background: rgba(255, 255, 255, .14); color: #fff; } .why .first p { color: #D5E4DB; } .why .first .wf a { color: #fff; }
+  @media (min-width: 860px) { .why { grid-template-columns: repeat(3, 1fr); gap: 18px; } .why li { padding: 26px 24px 18px; } }
+
+  /* шаги */
+  .steps { counter-reset: s; display: grid; gap: 20px; padding: 0; list-style: none; margin: 26px 0 0; }
+  .steps li { counter-increment: s; padding-left: 58px; position: relative; min-height: 44px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 13px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 18px var(--display); }
+  .steps b { display: block; font: 700 18px/1.25 var(--display); letter-spacing: -.01em; margin-bottom: 4px; } .steps span { color: var(--muted); }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+
+  /* цена */
+  .plans { display: grid; gap: 14px; margin-top: 26px; }
+  .plan { background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 20px; } .plan h3 { font: 700 16px/1.3 var(--body); letter-spacing: 0; color: var(--accent-deep); }
+  .price { font: 700 clamp(30px, 4vw, 38px)/1.1 var(--display); letter-spacing: -.02em; margin-top: 8px; white-space: nowrap; } .price small { display: block; font: 500 15px/1.4 var(--body); color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  .facts { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; } .facts li { padding-left: 28px; position: relative; } .facts li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 13px; height: 7px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg); }
+  @media (min-width: 760px) { .plans { grid-template-columns: 1fr 1fr; gap: 18px; } .plan { padding: 26px 28px; } .facts { grid-template-columns: repeat(3, 1fr); gap: 12px 32px; margin-top: 26px; } }
+
+  .buy { margin-top: 26px; } @media (max-width: 479px) { .buy .btn { width: 100%; } }
+
+  /* вопросы */
+  .faq { margin-top: 22px; border-top: 1px solid var(--line); max-width: 780px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 12px 0; font: 700 17px/1.3 var(--body); } .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: translateY(-3px) rotate(45deg); transition: transform .2s; } .faq details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .faq summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+  .faq p { color: var(--muted); padding: 0 24px 18px 0; text-wrap: pretty; }
+
+  /* заявка */
+  .final { text-align: center; } .final .sub { max-width: 30em; margin-inline: auto; font-size: 17px; text-wrap: balance; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .lead-form { display: grid; gap: 12px; max-width: 460px; margin: 24px auto 0; text-align: left; }
+  .lead-form input[type="text"], .lead-form input[type="tel"] { width: 100%; font: 500 16px var(--body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 15px 16px; }
+  .lead-form input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .lead-form .btn { width: 100%; padding: 17px 20px; font-size: 16px; }
+  .lf-note { margin: 2px 0 0; font-size: 13px; color: var(--muted); text-align: center; } .lf-note.err { color: var(--warn); } .lf-note.ok { color: var(--accent-deep); font-weight: 600; font-size: 15px; }
+  .final .more { display: inline-block; margin-top: 8px; }
+  footer { padding: 28px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); } footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; } footer a { text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) { .reveal { animation: up .7s var(--ease) both; } .reveal.d1 { animation-delay: .08s; } @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } } }
+  @media (pointer: coarse) { footer a, form a { display: inline-block; padding-block: 11px; } footer a { margin-block: -3px; } .brand, header .btn-sm { min-height: 44px; } .lang a, .lang span { height: 35px; } .faq p a { display: inline-block; padding-block: 11px; margin-block: -11px; } }
+  /* телефон: знак со словом, язык и вход в одну строку */
+  @media (max-width: 479px) { .brand { font-size: 17px; gap: 8px; } .brand svg { width: 32px; height: 32px; } .hr { gap: 8px; } header .btn-sm { padding-inline: 14px; } .hero .btn-l { width: 100%; } .hero .cta { flex-direction: column; } .hero .note { text-align: center; } }
+  @media (max-width: 349px) { header .wrap { gap: 8px; } .brand { font-size: 15px; gap: 6px; } .brand svg { width: 28px; height: 28px; } .hr { gap: 6px; } .lang a, .lang span { min-width: 34px; padding: 0 5px; font-size: 13px; } header .btn-sm { padding-inline: 10px; } }
+</style>
+<!-- Пиксель Meta (30.12.2026): только на главной, чтобы считать заявки из рекламы. Имя и телефон в Meta не уходят: события без данных. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1771362766989375'); fbq('track', 'PageView');
+</script>
+<link rel="canonical" href="https://bastyk.kz/">
 <meta property="og:url" content="https://bastyk.kz/">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://bastyk.kz/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://bastyk.kz/">
-<meta name="theme-color" content="#2F6B4F">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F6B4F'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' text-anchor='middle' fill='%23fff'%3EБ%3C/text%3E%3C/svg%3E">
-<title>Бастык: WhatsApp, Instagram и Telegram в одном окне</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
-<style>
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0}
-img{max-width:100%}
-:root{
-  --bg:#F5F7F4; --surface:#FFFFFF; --ink:#18211C; --muted:#5B6760; --line:#DDE3DE;
-  --accent:#2F6B4F; --accent-soft:#E3EEE7; --warn:#B4492F; --deep:#234F3B;
-  --wa:#0B7A3E; --ig:#A6336B; --tg:#1D68A8;
-  --display:"Unbounded", "Arial Black", sans-serif;
-  --body:"Manrope", "Segoe UI", Arial, sans-serif;
-  --mono:"JetBrains Mono", Consolas, monospace;
-}
-.themebtn{position:fixed;top:12px;right:12px;z-index:50;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.themebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-:root[data-theme="dark"]{
-  --bg:#111613; --surface:#18201B; --ink:#E8EEE9; --muted:#9AA79F; --line:#2A352E;
-  --accent:#7CC39E; --accent-soft:#1E2E25; --warn:#E3866E; --deep:#1E2E25; color-scheme:dark;
-}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);}
-h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;letter-spacing:-.01em;}
-h1{font-size:clamp(27px,7vw,46px);line-height:1.12;}
-h2{font-size:clamp(22px,4.6vw,32px);line-height:1.18;}
-p{margin:0;max-width:62ch;}
-a{color:var(--accent);text-underline-offset:3px;}
-.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
-.wrap{max-width:1080px;margin:0 auto;padding-inline:18px;padding-block:28px 40px;display:flex;flex-direction:column;gap:72px;}
-section{display:flex;flex-direction:column;gap:22px;}
-.lead{font-size:18px;color:var(--muted);max-width:52ch;}
-.note{font-size:14px;color:var(--muted);}
-
-/* кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--surface);text-decoration:none;border-radius:12px;padding:16px 24px;min-height:52px;font:700 16px/1 var(--body);border:2px solid var(--accent);transition:transform .15s;}
-.btn:hover{transform:translateY(-1px);}
-.btn:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
-.btn.ghost{background:transparent;color:var(--accent);}
-.btn.wa{background:#0B7A3E;border-color:#0B7A3E;color:#fff;}
-.btn.tg-btn{background:#1D68A8;border-color:#1D68A8;color:#fff;}
-.cta-btns{display:flex;flex-wrap:wrap;gap:10px;}
-.cta-btns .btn{flex:1 1 200px;}
-
-/* первый экран */
-.hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;}
-.hero-txt{display:flex;flex-direction:column;gap:20px;}
-.hero .cta-btns .btn{flex:0 1 auto;}
-.pains{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
-.pains li{font:700 17px/1.3 var(--body);padding-left:22px;position:relative;}
-.pains li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border-radius:50%;background:var(--warn);}
-.facts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;}
-.facts li{display:flex;flex-direction:column;gap:4px;}
-.facts b{font:700 clamp(15px,4.4vw,28px)/1.1 var(--display);white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums;}
-.facts span{font-size:13px;line-height:1.35;color:var(--muted);}
-@media (min-width:900px){
-  .hero{grid-template-columns:1.05fr .95fr;gap:56px;min-height:620px;}
-  .wrap{padding-block:44px 56px;}
-}
-
-/* окно чатов (иллюстрация) */
-.win{background:#151a17;color:#E8EEE9;border-radius:22px;box-shadow:0 36px 64px -34px rgba(0,0,0,.6);overflow:hidden;font-size:14px;}
-.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1d2520;border-bottom:1px solid #2A352E;}
-.win-bar i{width:10px;height:10px;border-radius:50%;background:#3a4640;display:block;}
-.win-bar b{margin-left:8px;font:500 12px var(--mono);color:#9AA79F;letter-spacing:.04em;}
-.win-tabs{display:flex;gap:6px;padding:12px 14px 4px;flex-wrap:wrap;}
-.win-tabs span{font:700 12px/1 var(--body);padding:7px 11px;border-radius:999px;background:#242e28;color:#B8C4BC;}
-.win-tabs span.on{background:#7CC39E;color:#11201a;}
-.dlg{list-style:none;margin:0;padding:6px 8px 10px;display:flex;flex-direction:column;}
-.dlg li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 10px;border-radius:12px;}
-.dlg li.sel{background:#232d27;}
-.ch{font:700 11px/1 var(--mono);padding:6px 8px;border-radius:7px;color:#fff;min-width:38px;text-align:center;letter-spacing:.04em;}
-.ch.wa{background:#0B7A3E}.ch.ig{background:#A6336B}.ch.tg{background:#1D68A8}
-.dlg .tx{min-width:0;}
-.dlg .tx b{display:block;font-weight:700;font-size:14px;}
-.dlg .tx span{display:block;color:#9AA79F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;}
-.dlg .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font:500 11px var(--mono);color:#9AA79F;}
-.lbl{padding:3px 7px;border-radius:6px;background:#2d3a32;color:#C9D6CE;font:500 11px var(--mono);}
-.lbl.new{background:#7CC39E;color:#11201a;}
-.lbl.wait{background:#E3866E;color:#2a0f08;}
-.win-reply{margin:0 14px 14px;padding:12px 14px;border-radius:12px;background:#0f1411;color:#9AA79F;display:flex;justify-content:space-between;gap:10px;font-size:13px;}
-.win-reply b{color:#7CC39E;font-weight:700;white-space:nowrap;}
-.cap{font:500 12px/1.4 var(--mono);color:var(--muted);margin-top:10px;}
-
-/* знакомо */
-.known{list-style:none;margin:0;padding:0;display:grid;gap:0;align-items:start;}
-.known li{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:22px 0;border-top:1px solid var(--line);}
-.known li:last-child{border-bottom:1px solid var(--line);}
-.known .n{font:700 22px/1.1 var(--display);color:var(--warn);}
-.known h3{font:700 19px/1.3 var(--body);margin:0 0 4px;letter-spacing:0;}
-.known p{color:var(--muted);}
-@media (min-width:900px){
-  .known{grid-template-columns:repeat(3,1fr);column-gap:36px;}
-  .known li{grid-template-columns:1fr;border-bottom:1px solid var(--line);padding-block:24px;}
-  .known .n{font-size:30px;}
-}
-
-/* платформа */
-.plat{display:grid;grid-template-columns:1fr;gap:12px;}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;}
-.card h3{font:700 21px/1.2 var(--display);}
-.card p{color:var(--muted);font-size:15.5px;}
-.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:3px;}
-.card .tag{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);}
-.card.main{background:var(--deep);border-color:var(--deep);color:#fff;}
-.card.main p,.card.main ul{color:#D5E4DB;}
-.card.main .tag{color:#9fd4b5;}
-.chips{display:flex;flex-wrap:wrap;gap:6px;}
-.chips span{font:700 12px/1 var(--body);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;}
-@media (min-width:900px){
-  .plat{grid-template-columns:repeat(6,1fr);gap:14px;}
-  .card.main{grid-column:span 6;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;padding:36px;}
-  .card.main .head{display:flex;flex-direction:column;gap:12px;}
-  .plat .card.half{grid-column:span 3;}
-  .plat .card.mod{grid-column:span 6;}
-}
-.card.mod{background:var(--accent-soft);border:1px dashed var(--accent);}
-.card.mod .tag{color:var(--accent);}
-.mod-grid{display:grid;grid-template-columns:1fr;gap:18px;}
-.tgmsg{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:14.5px;line-height:1.7;}
-.tgmsg b{display:block;font-size:12px;font:500 12px var(--mono);color:var(--muted);margin-bottom:4px;}
-@media (min-width:900px){.mod-grid{grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;}}
-
-/* шаги */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line);align-items:start;}
-.steps li::before{content:counter(s);font:700 22px/48px var(--display);width:48px;height:48px;text-align:center;border-radius:50%;background:var(--accent);color:var(--surface);}
-.steps h3{font:700 19px/1.3 var(--body);margin:0 0 4px;letter-spacing:0;}
-.steps p{color:var(--muted);}
-@media (min-width:900px){
-  .steps{grid-template-columns:repeat(3,1fr);gap:32px;}
-  .steps li{grid-template-columns:1fr;border-top:2px solid var(--ink);padding-top:22px;}
-}
-
-/* для кого */
-.who{display:grid;grid-template-columns:1fr;gap:12px;}
-.who article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;}
-.who h3{font:700 19px/1.2 var(--display);}
-.who .pain,.who .fix{display:flex;flex-direction:column;gap:3px;font-size:15px;}
-.who .pain span,.who .fix span{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;}
-.who .pain span{color:var(--warn);}
-.who .fix span{color:var(--accent);}
-.who .pain{color:var(--muted);}
-@media (min-width:900px){.who{grid-template-columns:repeat(3,1fr);gap:16px;}}
-
-/* тариф */
-.price{background:var(--accent-soft);border:1px solid var(--accent);border-radius:18px;padding:28px 24px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;}
-.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font:700 17px/1.35 var(--body);}
-.price ul li::before{content:"✓ ";color:var(--accent);}
-.price p{max-width:44ch;font-size:15.5px;}
-
-/* вопросы */
-.faq{display:flex;flex-direction:column;}
-.faq details{border-top:1px solid var(--line);}
-.faq details:last-child{border-bottom:1px solid var(--line);}
-.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:700 17px/1.35 var(--body);position:relative;min-height:44px;}
-.faq summary::-webkit-details-marker{display:none;}
-.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font:500 26px/1 var(--mono);color:var(--accent);}
-.faq details[open] summary::after{content:"−";}
-.faq details p{padding:0 0 22px;color:var(--muted);}
-
-/* финал */
-.final{background:var(--deep);color:#fff;border-radius:26px;padding:40px 24px;display:flex;flex-direction:column;gap:20px;}
-.final h2{color:#fff;}
-.final p{color:#D5E4DB;font-size:17px;}
-.final .eyebrow{color:#9fd4b5;}
-.final .cta-btns .btn.try{background:#fff;border-color:#fff;color:var(--deep);}
-@media (min-width:900px){.final{padding:64px 56px;}.final h2{max-width:20ch;}}
-.foot{text-align:center;font-size:13px;margin:0 auto;}
-.wrap>section,.wrap>.final,.wrap>.foot{width:100%;}
-.wrap>.foot{max-width:none;}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
-</style>
 <!-- Meta Pixel (набор данных в бизнесе Bastyk): просмотры и заявки с рекламы -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -201,214 +187,181 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
-<button class="themebtn" id="themebtn" type="button" aria-label="Тёмная тема" title="Светлая / тёмная тема">☾</button>
-<script>
-(function(){var r=document.documentElement,b=document.getElementById("themebtn");
-function set(t){if(t==="dark")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme");b.textContent=t==="dark"?"☀":"☾";b.setAttribute("aria-label",t==="dark"?"Светлая тема":"Тёмная тема");}
-var s=null;try{s=localStorage.getItem("bastyk_theme");}catch(e){}
-set(s==="dark"?"dark":"light");
-b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";set(n);try{localStorage.setItem("bastyk_theme",n);}catch(e){}});
-})();
-</script>
+<a class="skip" href="#main">К содержимому</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Бастык">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#146B54"/><rect x="6.8" y="8.6" width="15" height="3.9" rx="1.95" fill="#fff"/><rect x="6.8" y="15.1" width="10.8" height="3.9" rx="1.95" fill="#DEEAE7"/><rect x="6.8" y="21.5" width="6.6" height="3.9" rx="1.95" fill="#B3CFC8"/><circle cx="27.6" cy="10.6" r="3.1" fill="#fff"/></svg>
+      Бастык
+    </a>
+    <nav class="topnav" aria-label="Разделы"><a href="#primery">Примеры</a><a href="#cena">Цена</a><a href="#voprosy">Вопросы</a></nav>
+    <div class="hr"><div class="lang" role="group" aria-label="Язык сайта"><span lang="ru" aria-current="true">Рус</span><a href="/kk/" hreflang="kk" lang="kk" aria-label="Қазақша">Қаз</a></div><a class="btn btn-s btn-sm" href="https://app.bastyk.kz/inbox">Войти</a></div>
+  </div>
+</header>
 
-<div class="wrap">
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="reveal"><span>Пока вы молчите,</span> <span>клиент покупает</span> <em>у&nbsp;другого</em></h1>
+        <p class="lead reveal d1">WhatsApp и Instagram в одном окне. Видно, кто ждёт ответа, как долго и кто из сотрудников отвечает.</p>
+        <div class="cta reveal d1"><a class="btn btn-p btn-l" href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BE%D0%BA%D0%BD%D0%BE%20%D1%87%D0%B0%D1%82%D0%BE%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA.%20%D0%9C%D0%BE%D0%B8%20%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%3A%20" rel="noopener">Хочу попробовать</a><a class="more" href="https://app.bastyk.kz/demo">Посмотреть вживую</a></div>
+        <p class="note reveal d1">Первые 7&nbsp;дней бесплатно</p>
+      </div>
+      <img class="screen" src="/brand/ex-wait-ru.webp" width="900" height="732" alt="Список чатов: три клиента ждут ответа 6, 23 и 47 минут, рядом имена сотрудников">
+    </div>
+  </section>
 
-  <header class="hero">
-    <div class="hero-txt">
-      <span class="eyebrow">Бастык · провайдер чатов</span>
-      <h1>WhatsApp, Instagram и Telegram в одном окне. На ваших каналах</h1>
-      <p class="lead">Подключаем ваши номера и страницы к общему окну: вся команда отвечает клиентам из одного места.</p>
-      <ul class="pains">
-        <li>Клиенты пишут, а никто не отвечает?</li>
-        <li>Переписка живёт в телефоне сотрудника?</li>
+  <section class="alt" id="primery">
+    <div class="wrap">
+      <h2>Так теряются заказы</h2>
+      <p class="sub">Примеры придуманы, экран настоящий.</p>
+      <ul class="cases">
+        <li><div><h3>Написали в 21:40, увидели утром</h3><p>Включите автоответ: он скажет, во сколько вы откроетесь. Утром вам придёт сигнал, что клиент ждёт.</p></div><div class="pic"><img src="/brand/ex-night-ru.webp" width="900" height="858" loading="lazy" alt="Переписка: клиент написал в 21:40, автоответ назвал время открытия, утром ответила Диана"></div></li>
+        <li><div><h3>Двое ответили одному клиенту по-разному</h3><p>Видно, кто ведёт чат и что уже обещали.</p></div><div class="pic"><img src="/brand/ex-two-ru.webp" width="900" height="742" loading="lazy" alt="Переписка: Диана обещала скидку 10% и оставила коллегам заметку"></div></li>
+        <li><div><h3>Сотрудник ушёл, переписка осталась у него</h3><p>В Бастыке чаты остаются у вас, разговор продолжает другой.</p></div><div class="pic"><img src="/brand/ex-left-ru.webp" width="900" height="1065" loading="lazy" alt="Переписка: договорённость трёхнедельной давности на месте, другой сотрудник продолжает разговор"></div></li>
+        <li><div><h3>Спросил цену и пропал</h3><p>Поставьте напоминание, и в нужное время чат будет помечен.</p></div><div class="pic"><img src="/brand/ex-gone-ru.webp" width="900" height="735" loading="lazy" alt="Переписка: клиент спросил цену и не ответил, в списке у чата пометка «напомнить: пора»"></div></li>
       </ul>
-      <div class="cta-btns">
-        <a class="btn" href="#start">Оставить заявку</a>
-        <a class="btn ghost" href="https://app.bastyk.kz/demo">Посмотреть вживую</a>
+      <div class="dots" aria-hidden="true"></div>
+      <div class="digest"><div><h3>Утром цифры за&nbsp;вчера приходят в&nbsp;Telegram</h3><p>Сколько обращений стало заказами и как быстро вы отвечаете. Конверсия считается, когда подключена ваша CRM.</p></div><div class="tg"><b>Вчера</b><br>Обращений: 40, ответили 38.<br><b>Конверсия в заказ: 35%</b> (14 из 40)<br><b>Первый ответ: обычно 6&nbsp;мин</b>, за 5 минут&nbsp;— 41%.<br><span class="r">Без ответа: 2 вопроса.</span></div></div>
+    </div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <div class="wrap">
+      <h2 id="trust-h">Почему нам можно доверить переписку</h2>
+      <ul class="why">
+        <li class="first"><div class="top"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5.5M11 16.5h5.5"/></svg></span><h3>Сервер в&nbsp;Казахстане</h3></div><p>Переписка и контакты ваших клиентов хранятся на сервере в Алматы, как требует закон о персональных данных. Мы их не продаём и не используем для своей рекламы.</p><div class="wf"><a href="https://bastyk.kz/privacy/">Политика конфиденциальности</a></div></li>
+        <li><div class="top"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></svg></span><h3>Напрямую с&nbsp;Meta</h3></div><p>Мы официальный технологический провайдер Meta, посредников нет. Доступ можно отозвать в любой момент.</p><div class="wf"><img class="metalogo" src="/brand/meta.svg" alt="Meta" width="120" height="24" loading="lazy"></div></li>
+        <li><div class="top"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4A7.5 7.5 0 1 1 20 11.5z"/><path d="m9.3 11.7 2.2 2.2 3.8-4"/></svg></span><h3>Подключаем и&nbsp;помогаем</h3></div><p>Всё настраиваем вместе с вами, программист не нужен.</p><div class="wf"><a href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D1%80%D0%BE%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA%3A%20" rel="noopener">Написать в WhatsApp</a></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="kak">
+    <div class="wrap">
+      <h2>Подключиться просто</h2>
+      <ol class="steps">
+        <li><b>Напишите нам</b><span>Скажите, какие каналы у вас есть.</span></li>
+        <li><b>Подтвердите доступ</b><span>В окне Meta, вместе с нами. Номер остаётся на телефоне.</span></li>
+        <li><b>Позовите команду</b><span>Каждому свой вход, без доплаты.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cena">
+    <div class="wrap">
+      <h2>Цена</h2>
+      <div class="plans">
+        <div class="plan"><h3>WhatsApp</h3><p class="price">20&nbsp;000&nbsp;₸<small>в месяц за номер</small></p></div>
+        <div class="plan"><h3>Instagram или Telegram</h3><p class="price">8&nbsp;000&nbsp;₸<small>в месяц за канал</small></p></div>
       </div>
       <ul class="facts">
-        <li><b>7 дней</b><span>пробный период</span></li>
-        <li><b>1 день</b><span>на подключение</span></li>
-        <li><b>Казахстан</b><span>данные хранятся у нас, в Алматы</span></li>
+        <li>Первые 7&nbsp;дней бесплатно с подключения первого канала</li>
+        <li>Подключение 30&nbsp;000&nbsp;₸ один раз, при оплате за год бесплатно</li>
+        <li>Сообщения WhatsApp оплачиваются отдельно, напрямую Meta</li>
       </ul>
+      <div class="buy"><a class="btn btn-p btn-l" href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BE%D0%BA%D0%BD%D0%BE%20%D1%87%D0%B0%D1%82%D0%BE%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA.%20%D0%9C%D0%BE%D0%B8%20%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%3A%20" rel="noopener">Хочу попробовать</a></div>
     </div>
-    <div>
-      <div class="win" role="img" aria-label="Пример окна чатов: диалоги из WhatsApp, Instagram и Telegram в одном списке">
-        <div class="win-bar"><i></i><i></i><i></i><b>Окно чатов</b></div>
-        <div class="win-tabs"><span class="on">Все</span><span>Мои</span><span>Без ответа</span></div>
-        <ul class="dlg">
-          <li class="sel"><span class="ch wa">WA</span><div class="tx"><b>Клиент · WhatsApp</b><span>Здравствуйте, доставка сегодня есть?</span></div><div class="meta"><span>2 мин</span><span class="lbl new">Новый</span></div></li>
-          <li><span class="ch ig">IG</span><div class="tx"><b>Клиент · Instagram</b><span>Можно записаться на пятницу?</span></div><div class="meta"><span>14 мин</span><span class="lbl wait">Ждёт ответа</span></div></li>
-          <li><span class="ch tg">TG</span><div class="tx"><b>Клиент · Telegram</b><span>Сколько стоит торт на 2 кг?</span></div><div class="meta"><span>1 ч</span><span class="lbl">Заказ</span></div></li>
-        </ul>
-        <div class="win-reply"><span>Ответственный: сотрудник смены</span><b>Быстрый ответ ›</b></div>
+  </section>
+
+  <section class="alt" id="voprosy">
+    <div class="wrap">
+      <h2>Вопросы</h2>
+      <div class="faq">
+        <details><summary>Что нужно для подключения?</summary><p>Номер в WhatsApp Business и аккаунт Facebook. Обычный WhatsApp сначала переведите в Business. Для Instagram нужен профессиональный аккаунт со страницей Facebook. Номер уже в другом сервисе? Скажите заранее.</p></details>
+        <details><summary>Что останется только на телефоне?</summary><p>Группы, звонки и статусы, а также сообщения, отправленные клиентом из WhatsApp для Windows.</p></details>
+        <details><summary>Когда можно писать клиенту?</summary><p>Сутки после его последнего сообщения, это правило Meta. Позже в WhatsApp можно отправить одобренный шаблон.</p></details>
+        <details><summary>Сколько стоят сообщения WhatsApp?</summary><p>Первые 1&nbsp;000 ответов в месяц на номер бесплатны, дальше $0,018 за ответ, около 8&nbsp;₸. Нашей наценки нет. Чтобы ответы не остановились, привяжите карту в кабинете Meta. Ответы с телефона бесплатны.</p></details>
+        <details><summary>Что будет после пробы?</summary><p>Переписку можно читать, отвечать снова можно после оплаты. Скидка за 6 месяцев вперёд 10%, за 12 месяцев 20%. На пробе рассылка до 100 получателей.</p></details>
+        <details id="api"><summary>Можно связать со своей CRM?</summary><p>Да, по API, 5&nbsp;000&nbsp;₸ в месяц. <a href="https://app.bastyk.kz/docs">Документация</a></p></details>
       </div>
-      <p class="cap">Пример окна. Это не реальная переписка.</p>
-    </div>
-  </header>
-
-  <section id="known">
-    <span class="eyebrow">Знакомо?</span>
-    <h2>Переписка с клиентами разбросана по телефонам</h2>
-    <ol class="known">
-      <li><span class="n">1</span><div><h3>Клиенты ждут ответа</h3><p>Сообщение пришло вечером или в выходной, и его увидели только на следующий день. К тому времени клиент уже купил у других.</p></div></li>
-      <li><span class="n">2</span><div><h3>Переписка в чужом телефоне</h3><p>Уволился сотрудник, и вместе с ним ушла вся история общения и база клиентов.</p></div></li>
-      <li><span class="n">3</span><div><h3>Каналы в разных местах</h3><p>WhatsApp в одном приложении, Instagram в другом, Telegram в третьем. Что-то обязательно теряется.</p></div></li>
-    </ol>
-  </section>
-
-  <section id="platform">
-    <span class="eyebrow">Одна платформа вместо нескольких</span>
-    <h2>Всё для общения с клиентами в одном месте</h2>
-    <div class="plat">
-      <article class="card main">
-        <div class="head">
-          <span class="tag">Основа</span>
-          <h3>Окно чатов</h3>
-          <p>Все диалоги в одном списке. Команда отвечает из одного окна, и видно, кто что ведёт.</p>
-          <div class="chips"><span>WhatsApp</span><span>Instagram</span><span>Telegram</span></div>
-        </div>
-        <ul>
-          <li>ответственный за каждый диалог</li>
-          <li>метки и поиск по переписке</li>
-          <li>быстрые ответы и шаблоны</li>
-          <li>напоминания, чтобы не забыть вернуться к клиенту</li>
-        </ul>
-      </article>
-      <article class="card half">
-        <span class="tag">Рассылки</span>
-        <h3>Рассылки и шаблоны</h3>
-        <p>Пишите своим клиентам сразу многим: об акции, новинках, записи. Готовые шаблоны экономят время.</p>
-      </article>
-      <article class="card half">
-        <span class="tag">Для разработчиков</span>
-        <h3>API и окно в вашей CRM</h3>
-        <p>Подключитесь по API или встройте окно чатов внутрь своей CRM, чтобы сотрудники не переключались между системами.</p>
-      </article>
-      <article class="card mod">
-        <div class="mod-grid">
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <span class="tag">Модуль · Аналитика</span>
-            <h3>Утром цифры за вчера в Telegram</h3>
-            <ul>
-              <li>конверсия в заказ, если подключена CRM</li>
-              <li>скорость первого ответа</li>
-              <li>сколько диалогов осталось без ответа</li>
-            </ul>
-          </div>
-          <div class="tgmsg"><b>Бастык · утренний отчёт</b>Конверсия в заказ<br>Первый ответ: скорость<br>Без ответа: сколько диалогов</div>
-        </div>
-      </article>
     </div>
   </section>
 
-  <section id="steps">
-    <span class="eyebrow">Как это работает</span>
-    <h2>Три шага, на подключение уходит день</h2>
-    <ol class="steps">
-      <li><div><h3>Подключите номер или страницу</h3><p>WhatsApp, Instagram или Telegram. Подключаем вместе с вами, программист не нужен.</p></div></li>
-      <li><div><h3>Пригласите сотрудников</h3><p>Каждый получает свой вход. Вы решаете, кто что видит и кто отвечает.</p></div></li>
-      <li><div><h3>Отвечайте из одного окна</h3><p>Клиент пишет, куда ему удобно. Вы отвечаете в одном месте.</p></div></li>
-    </ol>
-  </section>
-
-  <section id="for">
-    <span class="eyebrow">Для кого</span>
-    <h2>Там, где клиенты пишут в мессенджеры</h2>
-    <div class="who">
-      <article>
-        <h3>Цветы и кондитерская</h3>
-        <p class="pain"><span>Боль</span>Заказы приходят в личные сообщения в разное время, часть теряется.</p>
-        <p class="fix"><span>Как решаем</span>Все заказы в одном списке, у каждого есть ответственный и метка.</p>
-      </article>
-      <article>
-        <h3>Рестораны и доставка</h3>
-        <p class="pain"><span>Боль</span>В часы пик вопросы тонут в потоке, клиент не получает ответ.</p>
-        <p class="fix"><span>Как решаем</span>Видно, кто ждёт ответа. Быстрые ответы закрывают частые вопросы.</p>
-      </article>
-      <article>
-        <h3>Клиники и салоны</h3>
-        <p class="pain"><span>Боль</span>Запись идёт через личные телефоны администраторов.</p>
-        <p class="fix"><span>Как решаем</span>История общения остаётся у компании, напоминания помогают не забыть про клиента.</p>
-      </article>
+  <section class="final" id="zayavka">
+    <div class="wrap">
+      <h2>Попробуйте на своих чатах</h2>
+      <p class="sub">Оставьте номер, мы свяжемся и поможем подключиться.</p>
+      <form class="lead-form" id="leadform" novalidate>
+        <label class="sr" for="lf-name">Имя</label><input id="lf-name" name="name" type="text" placeholder="Имя" autocomplete="name" maxlength="80" required>
+        <label class="sr" for="lf-phone">Телефон</label><input id="lf-phone" name="phone" type="tel" placeholder="+7 (701) 123-45-67" autocomplete="tel" maxlength="30" required>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-p" type="submit" id="lf-btn">Оставить заявку</button>
+        <p class="lf-note" id="lf-note" role="status" aria-live="polite">Нажимая кнопку, вы соглашаетесь на обработку данных. <a href="https://bastyk.kz/privacy/">Политика конфиденциальности</a></p>
+      </form>
+      <a class="more" href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BE%D0%BA%D0%BD%D0%BE%20%D1%87%D0%B0%D1%82%D0%BE%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA.%20%D0%9C%D0%BE%D0%B8%20%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%3A%20" rel="noopener">Или напишите в WhatsApp</a>
     </div>
   </section>
+</main>
 
-  <section id="prices">
-    <span class="eyebrow">Тарифы</span>
-    <h2>Сначала пробуете, потом решаете</h2>
-    <div class="price">
-      <ul>
-        <li>Подключение бесплатно</li>
-        <li>7 дней пробный период</li>
-      </ul>
-      <p>Дальше цена зависит от числа номеров и сотрудников. Назовём её до подключения, чтобы вы заранее знали, сколько это стоит.</p>
-    </div>
-  </section>
-
-  <section id="faq">
-    <span class="eyebrow">Частые вопросы</span>
-    <h2>Что обычно спрашивают</h2>
-    <div class="faq">
-      <details><summary>Что можно подключить?</summary><p>WhatsApp, Instagram и Telegram вашей компании. Все диалоги из них попадают в одно окно.</p></details>
-      <details><summary>Останется ли приложение WhatsApp на телефоне?</summary><p>Это зависит от режима подключения. Подскажем при заявке, какой вариант подходит именно вам.</p></details>
-      <details><summary>Где хранятся данные?</summary><p>В Казахстане, на сервере в Алматы. Подробности в <a href="/privacy/">политике конфиденциальности</a>.</p></details>
-      <details><summary>Сколько это стоит?</summary><p>Подключение бесплатно, первые 7 дней пробные. Дальше цена зависит от числа номеров и сотрудников. Назовём её до подключения.</p></details>
-      <details><summary>Можно ли использовать с моей CRM?</summary><p>Да, есть API, а окно чатов можно встроить внутрь вашей CRM. Какие системы вы используете, расскажите в заявке, и мы подскажем, как лучше.</p></details>
-      <details><summary>Нужен ли программист для подключения?</summary><p>Нет. Подключаем каналы вместе с вами. Программист понадобится только для работы по API.</p></details>
-      <details><summary>Можно ли отключиться?</summary><p>Да. Доступ к вашим каналам даёте вы и можете отозвать его в любой момент.</p></details>
-    </div>
-  </section>
-
-  <section class="final" id="start">
-    <span class="eyebrow">Оставить заявку</span>
-    <h2>Подключим ваши каналы за один день</h2>
-    <p>Напишите, какие каналы у вас есть и сколько сотрудников отвечают клиентам. Ответим в течение дня.</p>
-    <div class="cta-btns">
-      <a class="btn wa" href="https://wa.me/77076677666?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%87%D0%B0%D1%82%D1%8B%20%D0%B2%20%D0%91%D0%B0%D1%81%D1%82%D1%8B%D0%BA%D0%B5.%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a>
-      <a class="btn try" href="https://app.bastyk.kz/">Попробовать 7 дней</a>
-    </div>
-  </section>
-
-  <p class="foot">Сервис «Бастык» · <a href="/privacy/">Политика конфиденциальности</a></p>
-
-</div>
+<footer>
+  <div class="wrap">
+    <span>© Бастык</span>
+    <span><a href="https://bastyk.kz/">Основной сайт</a> · <a href="https://bastyk.kz/privacy/">Политика конфиденциальности</a></span>
+  </div>
+</footer>
 <script>
-(function(){
-  // Метка источника с хаба (?from=hub_th и т.п.) уходит в /start бота.
-  var f = new URLSearchParams(location.search).get('from');
-  if (!f || !/^[a-z0-9_]{1,24}$/.test(f)) return;
-  document.querySelectorAll('a[href*="t.me/bastyq_bot?start=site"]').forEach(function(a){
-    a.href = a.href.replace('start=site', 'start=' + f);
+(function () {                                               // выбранный язык запоминаем; метки рекламы и раздел переносим на ту же страницу
+  var a = document.querySelector(".lang a"); if (!a) return;
+  a.addEventListener("click", function () { a.search = location.search; a.hash = location.hash; try { localStorage.setItem("bastyk-lang", a.lang); } catch (x) { /* без памяти просто переходим */ } });
+})();
+document.addEventListener("click", function (e) {            // переход в WhatsApp: тоже обращение (без данных человека)
+  var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  try { if (a && window.fbq) fbq("track", "Contact", { content_name: "whatsapp" }); } catch (x) { /* не мешаем переходу */ }
+});
+(function () {
+  var f = document.getElementById("leadform"); if (!f) return;
+  var ph = f.elements.phone;                                    // маска телефона: +7 (701) 123-45-67
+  ph.addEventListener("input", function () {
+    var d = ph.value.replace(/\D/g, "");
+    if (/^\+7/.test(ph.value) || (d.length > 10 && /^[78]/.test(d))) d = d.slice(1);
+    d = d.slice(0, 10);
+    var s = d ? "+7 (" + d.slice(0, 3) : "";
+    if (d.length > 3) s += ") " + d.slice(3, 6);
+    if (d.length >= 6) s += "-" + d.slice(6, 8);
+    if (d.length >= 8) s += "-" + d.slice(8, 10);
+    ph.value = s;
+  });
+  var note = document.getElementById("lf-note"), btn = document.getElementById("lf-btn");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = f.elements.name.value.trim(), phone = f.elements.phone.value.trim();
+    if (!name || phone.replace(/\D/g, "").length < 10) { note.className = "lf-note err"; note.textContent = "Введите имя и телефон полностью, например 701 123 45 67."; return; }
+    btn.disabled = true; btn.textContent = "Отправляем…";
+    fetch("https://app.bastyk.kz/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, phone: phone, website: f.elements.website.value }) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { return { st: r.status, d: d }; }); })
+      .then(function (x) {
+        if (x.d && x.d.ok) { try { if (window.fbq) fbq("track", "Lead", { content_name: "form" }); } catch (e) { /* счётчик не должен мешать заявке */ } f.reset(); btn.textContent = "Заявка принята"; note.className = "lf-note ok"; note.textContent = "Спасибо! Мы свяжемся с вами в ближайшее время."; return; }
+        btn.disabled = false; btn.textContent = "Оставить заявку"; note.className = "lf-note err";
+        note.textContent = x.st === 429 ? "Слишком много попыток. Напишите нам в WhatsApp, это быстрее." : "Не получилось отправить. Проверьте телефон или напишите нам в WhatsApp.";
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = "Оставить заявку"; note.className = "lf-note err"; note.textContent = "Нет связи. Напишите нам в WhatsApp."; });
   });
 })();
 </script>
-<script>
-(function(){
-  var f = new URLSearchParams(location.search).get('from') || '';
-  // С рекламы (?from=ad_...) внизу экрана всегда видна кнопка WhatsApp.
-  if (/^ad_/.test(f)) {
-    var wa = document.querySelector('a.btn.wa');
-    if (wa) {
-      var bar = document.createElement('a');
-      bar.href = wa.href;
-      bar.target = '_blank';
-      bar.rel = 'noopener';
-      bar.textContent = 'Написать в WhatsApp';
-      bar.setAttribute('style', 'position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:block;text-align:center;' +
-        'padding:16px;border-radius:14px;background:#0B7A3E;color:#fff;font-weight:700;font-size:17px;text-decoration:none;' +
-        'box-shadow:0 8px 24px rgba(0,0,0,.25)');
-      document.body.appendChild(bar);
-      document.body.style.paddingBottom = '84px';
-    }
+<script>/* точки под каруселью примеров: показывают, какая карточка перед глазами, и листают по нажатию */
+(function () {
+  var лента = document.querySelector('.cases'), точки = document.querySelector('.dots');
+  if (!лента || !точки) return;
+  var карты = [].slice.call(лента.children), кнопки = [];
+  function отметить() {
+    var от = лента.getBoundingClientRect().left, лучший = 0, мин = 1e9;
+    карты.forEach(function (к, i) { var р = Math.abs(к.getBoundingClientRect().left - от - parseFloat(getComputedStyle(лента).paddingLeft)); if (р < мин) { мин = р; лучший = i; } });
+    if (лента.scrollLeft + лента.clientWidth >= лента.scrollWidth - 2) лучший = карты.length - 1;
+    кнопки.forEach(function (б, i) { if (i === лучший) б.setAttribute('aria-current', 'true'); else б.removeAttribute('aria-current'); });
   }
-  // Заявка = нажал «написать» в WhatsApp или Телеграм. Это событие Lead для рекламы.
-  document.querySelectorAll('a[href*="wa.me/"], a[href*="t.me/bastyq_bot"]').forEach(function(a){
-    a.addEventListener('click', function(){
-      if (window.fbq) fbq('track', 'Lead', { content_name: /wa\.me/.test(a.href) ? 'whatsapp' : 'telegram', content_category: f || 'direct' });
-    });
+  карты.forEach(function (к, i) {
+    var б = document.createElement('button'); б.type = 'button'; б.setAttribute('aria-label', (i + 1) + ' / ' + карты.length);
+    б.addEventListener('click', function () { к.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); });
+    точки.appendChild(б); кнопки.push(б);
   });
+  var т; лента.addEventListener('scroll', function () { clearTimeout(т); т = setTimeout(отметить, 40); }, { passive: true });
+  window.addEventListener('resize', отметить); отметить();
 })();
+</script>
+<script>/* заявки с кнопок WhatsApp считаем для рекламы */
+document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.addEventListener('click',function(){var s=a.closest('section');var f=s&&s.id?s.id:'direct';if(window.fbq)fbq('track','Lead',{content_name:'whatsapp',content_category:f});});});
 </script>
 </body>
 </html>
