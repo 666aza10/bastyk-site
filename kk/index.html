@@ -120,6 +120,14 @@
   .cmp thead th { font-weight: 700; font-size: 14px; color: var(--muted); } .cmp tbody th { font-weight: 700; }
   .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
   .cmp .us { background: var(--accent-soft); font-weight: 700; color: var(--accent-deep); }
+  @media (max-width: 640px) {
+    .cmp { min-width: 0; } .cmp thead { display: none; }
+    .cmp tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); } .cmp tbody tr:last-child { border-bottom: 0; }
+    .cmp tbody th { display: block; padding: 2px 16px 6px; border: 0; font-size: 15px; }
+    .cmp td { display: flex; justify-content: space-between; gap: 14px; padding: 5px 16px; border: 0; text-align: right; }
+    .cmp td::before { content: attr(data-label); color: var(--muted); font-weight: 500; font-size: 13.5px; text-align: left; flex: 0 0 42%; }
+    .cmp td.us::before { color: var(--accent-deep); }
+  }
   @media (min-width: 760px) { .niches { grid-template-columns: repeat(2, 1fr); } .pains { grid-template-columns: repeat(2, 1fr); } .pains, .niches { gap: 18px; } }
   @media (min-width: 1100px) { .niches, .pains { grid-template-columns: repeat(4, 1fr); } .pains .big { font-size: 44px; } }
   @media (min-width: 760px) { .pains li { padding: 30px 28px 32px; } .niches li { padding: 26px 26px 28px; } }
@@ -278,13 +286,13 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
       <div class="cmpwrap"><table class="cmp">
         <thead><tr><th></th><th>Жеке WhatsApp</th><th>WhatsApp Business (қосымша)</th><th class="us">Бастық</th></tr></thead>
         <tbody>
-          <tr><th>Қанша қызметкер жауап береді</th><td>Бір адам</td><td>Телефон және 4 құрылғыға дейін</td><td class="us">Бүкіл команда</td></tr>
-          <tr><th>Екі нөмір немесе екі бизнес</th><td>Екі телефон</td><td>Екі қосымша</td><td class="us">Бір терезе</td></tr>
-          <tr><th>Instagram және Telegram сол терезеде</th><td>Жоқ</td><td>Жоқ</td><td class="us">Иә</td></tr>
-          <tr><th>Кім жауап күтіп тұрғаны көрінеді</th><td>Жоқ</td><td>Жоқ</td><td class="us">Иә, күту минуттарымен</td></tr>
-          <tr><th>Әріптестерге жазбалар</th><td>Жоқ</td><td>Жоқ</td><td class="us">Иә, клиент көрмейді</td></tr>
-          <tr><th>Кешегі қорытынды</th><td>Жоқ</td><td>Жоқ</td><td class="us">Таңертең Telegram-да</td></tr>
-          <tr><th>Деректер қайда сақталады</th><td>Телефонда</td><td>Телефонда және WhatsApp-та</td><td class="us">Алматыдағы сервер</td></tr>
+          <tr><th>Қанша қызметкер жауап береді</th><td data-label="Жеке WhatsApp">Бір адам</td><td data-label="WhatsApp Business (қосымша)">Телефон және 4 құрылғыға дейін</td><td class="us" data-label="Бастық">Бүкіл команда</td></tr>
+          <tr><th>Екі нөмір немесе екі бизнес</th><td data-label="Жеке WhatsApp">Екі телефон</td><td data-label="WhatsApp Business (қосымша)">Екі қосымша</td><td class="us" data-label="Бастық">Бір терезе</td></tr>
+          <tr><th>Instagram және Telegram сол терезеде</th><td data-label="Жеке WhatsApp">Жоқ</td><td data-label="WhatsApp Business (қосымша)">Жоқ</td><td class="us" data-label="Бастық">Иә</td></tr>
+          <tr><th>Кім жауап күтіп тұрғаны көрінеді</th><td data-label="Жеке WhatsApp">Жоқ</td><td data-label="WhatsApp Business (қосымша)">Жоқ</td><td class="us" data-label="Бастық">Иә, күту минуттарымен</td></tr>
+          <tr><th>Әріптестерге жазбалар</th><td data-label="Жеке WhatsApp">Жоқ</td><td data-label="WhatsApp Business (қосымша)">Жоқ</td><td class="us" data-label="Бастық">Иә, клиент көрмейді</td></tr>
+          <tr><th>Кешегі қорытынды</th><td data-label="Жеке WhatsApp">Жоқ</td><td data-label="WhatsApp Business (қосымша)">Жоқ</td><td class="us" data-label="Бастық">Таңертең Telegram-да</td></tr>
+          <tr><th>Деректер қайда сақталады</th><td data-label="Жеке WhatsApp">Телефонда</td><td data-label="WhatsApp Business (қосымша)">Телефонда және WhatsApp-та</td><td class="us" data-label="Бастық">Алматыдағы сервер</td></tr>
         </tbody></table></div>
     </div>
   </section>

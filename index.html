@@ -123,6 +123,14 @@
   .cmp thead th { font-weight: 700; font-size: 14px; color: var(--muted); } .cmp tbody th { font-weight: 700; }
   .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
   .cmp .us { background: var(--accent-soft); font-weight: 700; color: var(--accent-deep); }
+  @media (max-width: 640px) {
+    .cmp { min-width: 0; } .cmp thead { display: none; }
+    .cmp tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); } .cmp tbody tr:last-child { border-bottom: 0; }
+    .cmp tbody th { display: block; padding: 2px 16px 6px; border: 0; font-size: 15px; }
+    .cmp td { display: flex; justify-content: space-between; gap: 14px; padding: 5px 16px; border: 0; text-align: right; }
+    .cmp td::before { content: attr(data-label); color: var(--muted); font-weight: 500; font-size: 13.5px; text-align: left; flex: 0 0 42%; }
+    .cmp td.us::before { color: var(--accent-deep); }
+  }
   @media (min-width: 760px) { .niches { grid-template-columns: repeat(2, 1fr); } .pains { grid-template-columns: repeat(2, 1fr); } .pains, .niches { gap: 18px; } }
   @media (min-width: 1100px) { .niches, .pains { grid-template-columns: repeat(4, 1fr); } .pains .big { font-size: 44px; } }
   @media (min-width: 760px) { .pains li { padding: 30px 28px 32px; } .niches li { padding: 26px 26px 28px; } }
@@ -281,13 +289,13 @@ src="https://www.facebook.com/tr?id=1771362766989375&ev=PageView&noscript=1"/></
       <div class="cmpwrap"><table class="cmp">
         <thead><tr><th></th><th>Личный WhatsApp</th><th>WhatsApp Business (приложение)</th><th class="us">Бастык</th></tr></thead>
         <tbody>
-          <tr><th>Сколько сотрудников отвечает</th><td>Один человек</td><td>Телефон и до 4 устройств</td><td class="us">Вся команда</td></tr>
-          <tr><th>Два номера или два бизнеса</th><td>Два телефона</td><td>Два приложения</td><td class="us">Одно окно</td></tr>
-          <tr><th>Instagram и Telegram в том же окне</th><td>Нет</td><td>Нет</td><td class="us">Да</td></tr>
-          <tr><th>Видно, кто ждёт ответа</th><td>Нет</td><td>Нет</td><td class="us">Да, с минутами ожидания</td></tr>
-          <tr><th>Заметки для коллег</th><td>Нет</td><td>Нет</td><td class="us">Да, клиент их не видит</td></tr>
-          <tr><th>Итоги за вчера</th><td>Нет</td><td>Нет</td><td class="us">В Telegram утром</td></tr>
-          <tr><th>Где хранятся данные</th><td>На телефоне</td><td>На телефоне и у WhatsApp</td><td class="us">Сервер в Алматы</td></tr>
+          <tr><th>Сколько сотрудников отвечает</th><td data-label="Личный WhatsApp">Один человек</td><td data-label="WhatsApp Business (приложение)">Телефон и до 4 устройств</td><td class="us" data-label="Бастык">Вся команда</td></tr>
+          <tr><th>Два номера или два бизнеса</th><td data-label="Личный WhatsApp">Два телефона</td><td data-label="WhatsApp Business (приложение)">Два приложения</td><td class="us" data-label="Бастык">Одно окно</td></tr>
+          <tr><th>Instagram и Telegram в том же окне</th><td data-label="Личный WhatsApp">Нет</td><td data-label="WhatsApp Business (приложение)">Нет</td><td class="us" data-label="Бастык">Да</td></tr>
+          <tr><th>Видно, кто ждёт ответа</th><td data-label="Личный WhatsApp">Нет</td><td data-label="WhatsApp Business (приложение)">Нет</td><td class="us" data-label="Бастык">Да, с минутами ожидания</td></tr>
+          <tr><th>Заметки для коллег</th><td data-label="Личный WhatsApp">Нет</td><td data-label="WhatsApp Business (приложение)">Нет</td><td class="us" data-label="Бастык">Да, клиент их не видит</td></tr>
+          <tr><th>Итоги за вчера</th><td data-label="Личный WhatsApp">Нет</td><td data-label="WhatsApp Business (приложение)">Нет</td><td class="us" data-label="Бастык">В Telegram утром</td></tr>
+          <tr><th>Где хранятся данные</th><td data-label="Личный WhatsApp">На телефоне</td><td data-label="WhatsApp Business (приложение)">На телефоне и у WhatsApp</td><td class="us" data-label="Бастык">Сервер в Алматы</td></tr>
         </tbody></table></div>
     </div>
   </section>
