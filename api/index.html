@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Бастыка: как подключить свою CRM или бота</title>
+<meta name="description" content="Как получить ключ API, принимать сообщения WhatsApp и Instagram на свой адрес и отвечать клиентам из своей системы. Для тех, кто переходит с Kelesu.">
+<style>
+:root{
+  --bg:#F5F7F4; --surface:#FFFFFF; --ink:#18211C; --muted:#5B6760; --line:#DDE3DE; --accent:#2F6B4F; --code:#EEF2EF;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111613; --surface:#18201B; --ink:#E8EEE9; --muted:#9AA79F; --line:#2A352E; --accent:#7CC39E; --code:#1C2620; color-scheme:dark; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Manrope","Segoe UI",Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px}
+h2{font-size:21px;line-height:1.3;margin:40px 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+p,ul,ol{margin:0 0 12px}
+ul,ol{padding-left:22px}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+.lead{font-size:18px;color:var(--muted)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;margin:0 0 14px}
+code{font:13.5px ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:6px}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:13px}
+.note{border-left:4px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 16px}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:22px 0 0}
+nav.toc a{display:inline-block;margin:2px 14px 2px 0}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Бастык</a></p>
+<h1>API Бастыка</h1>
+<p class="lead">Здесь написано, как получить ключ, принимать сообщения клиентов на свой адрес и отвечать из своей CRM или бота. Ключи и адрес вы выпускаете сами в личном кабинете, когда мы откроем доступ.</p>
+
+<nav class="toc" aria-label="Содержание">
+  <a href="#start">Как начать</a>
+  <a href="#recv">Принять сообщение</a>
+  <a href="#send">Ответить клиенту</a>
+  <a href="#errors">Коды ошибок</a>
+  <a href="#kelesu">Переход с Kelesu</a>
+  <a href="#limits">Чего нет</a>
+</nav>
+
+<h2 id="start">Как начать</h2>
+<ol>
+  <li>Зарегистрируйтесь на <a href="https://app.bastyk.kz">app.bastyk.kz</a>: почта и пароль. На почту придёт письмо, подтвердите её.</li>
+  <li>Подключите WhatsApp и Instagram: в окне чатов «Ещё», «WhatsApp и Instagram». Инструкция там же, по шагам. Для Instagram нужен профессиональный аккаунт.</li>
+  <li>Напишите нам в <a href="https://wa.me/77076677666">WhatsApp</a>, чтобы открыть доступ к API. Он платный, 5 000 ₸ в месяц. Окно чатов, WhatsApp и Instagram работают и без него.</li>
+  <li>После этого в окне чатов, на кнопке «API и ключи», появятся три настройки: адрес для событий, ключ API и секрет подписи. Ключ и секрет показываются один раз, сохраните их сразу.</li>
+</ol>
+<div class="note">Новый ключ сразу отключает старый. Если вы выпустили его заново, обновите его во всех своих системах.</div>
+
+<h2 id="recv">Принять сообщение</h2>
+<p>Укажите в кабинете адрес, начинающийся с <code>https://</code>. На него мы отправляем каждое событие запросом <code>POST</code> с JSON.</p>
+<h3>Заголовки</h3>
+<pre><code>Content-Type: application/json; charset=utf-8
+X-Bastyk-Signature: sha256=&lt;HMAC-SHA256 от сырого тела с вашим секретом подписи&gt;
+X-Bastyk-Event-Id: &lt;уникальный номер события&gt;
+X-Bastyk-Event-Kind: message | echo | status | history | system</code></pre>
+<h3>Что должна сделать ваша система</h3>
+<ol>
+  <li>Проверить подпись по сырому телу, до разбора JSON.</li>
+  <li>Ответить кодом 2xx в течение 10 секунд. Тяжёлую работу (ИИ, запись в базу) делать после ответа.</li>
+  <li>Отбрасывать повторы по <code>event_id</code>: при сбое мы пришлём событие ещё раз.</li>
+</ol>
+<p>Если ваш адрес не ответил, мы повторяем через 5 секунд, 10, 20 и так далее, до часа, всего 20 попыток (около 11 часов). Пока адрес молчит, новые события ждут в очереди, порядок сохраняется.</p>
+<h3>Проверка подписи (Python)</h3>
+<pre><code>import hashlib, hmac
+
+def signature_ok(body: bytes, header: str, secret: str) -&gt; bool:
+    if not secret or not header.startswith("sha256="):
+        return False
+    expected = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(header[7:], expected)</code></pre>
+<h3>Пример входящего сообщения</h3>
+<pre><code>{
+  "event_id": "5f0c…",
+  "kind": "message",
+  "channel": "wa",
+  "account_id": "a1b2…",
+  "from": "77011234567",
+  "message_id": "wamid.HBgL…",
+  "type": "text",
+  "text": "Здравствуйте, есть розы?",
+  "contact_name": "Анна",
+  "timestamp": "2027-01-02T10:15:00+00:00",
+  "media": null
+}</code></pre>
+<div class="tbl"><table>
+  <tr><th>kind</th><th>Когда приходит</th></tr>
+  <tr><td><code>message</code></td><td>Клиент написал вам. Только это событие открывает 24 часа для свободных ответов.</td></tr>
+  <tr><td><code>echo</code></td><td>Вы или сотрудник ответили с телефона или из приложения Instagram. Не отвечайте поверх человека.</td></tr>
+  <tr><td><code>status</code></td><td>Статус вашего исходящего: <code>sent</code>, <code>delivered</code>, <code>read</code>, <code>failed</code>.</td></tr>
+  <tr><td><code>history</code></td><td>Старая история из приложения на телефоне после подключения. На неё не отвечать автоматически.</td></tr>
+  <tr><td><code>system</code></td><td>Служебные события: статус шаблонов, обновление аккаунта и подобное.</td></tr>
+</table></div>
+<p>Если в сообщении есть файл, в поле <code>media.url</code> лежит ссылка. Скачивайте её с тем же заголовком <code>Authorization: Bearer &lt;ключ API&gt;</code> сразу: ссылки Instagram живут несколько часов, WhatsApp около 30 дней.</p>
+
+<h2 id="send">Ответить клиенту</h2>
+<pre><code>curl -X POST https://app.bastyk.kz/api/v1/send \
+  -H "Authorization: Bearer $BASTYK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"channel":"wa","account_id":"&lt;id из /api/v1/channels&gt;","to":"77011234567","type":"text","text":"Да, есть!"}'</code></pre>
+<div class="tbl"><table>
+  <tr><th>Поле</th><th>Что это</th></tr>
+  <tr><td><code>channel</code></td><td><code>wa</code> или <code>ig</code></td></tr>
+  <tr><td><code>account_id</code></td><td>Номер или аккаунт, с которого отвечаем. Список: <code>GET /api/v1/channels</code></td></tr>
+  <tr><td><code>to</code></td><td>WhatsApp: номер клиента. Instagram: идентификатор собеседника, это <code>from</code> из входящего</td></tr>
+  <tr><td><code>type</code></td><td><code>text</code> (по умолчанию), <code>image</code>, <code>document</code>, <code>audio</code>, <code>template</code></td></tr>
+  <tr><td><code>text</code></td><td>Текст до 4096 знаков. У картинки и документа это подпись</td></tr>
+  <tr><td><code>media</code></td><td><code>{"link": "https://…", "caption": "…", "filename": "…"}</code>. Ссылка только https, файл скачивает Meta сама</td></tr>
+  <tr><td><code>template</code></td><td>Для первого сообщения клиенту: <code>{"name": "…", "language": "ru", "components": [...]}</code> в формате Meta. Только WhatsApp</td></tr>
+  <tr><td><code>reply_to</code></td><td>Номер сообщения, на которое отвечаем цитатой (WhatsApp)</td></tr>
+</table></div>
+<p>Ответ при успехе: <code>{"ok": true, "message_id": "…", "account_id": "…"}</code>.</p>
+<div class="note">Правило WhatsApp: свободным текстом можно отвечать в течение 24 часов после последнего сообщения клиента. Если прошло больше, нужен одобренный шаблон. Мы вернём код <code>window_closed</code>.</div>
+<h3>Другие запросы</h3>
+<ul>
+  <li><code>GET /api/v1/channels</code>: ваши каналы, их статусы и срок действия ключа.</li>
+  <li><code>GET /api/v1/conversations</code> и <code>GET /api/v1/conversations/{id}/messages</code>: чаты и переписка. Только чтение, ничего не помечается прочитанным. Можно передать <code>since</code> (дата в формате ISO) и <code>limit</code>.</li>
+  <li><code>GET /api/v1/templates</code>: шаблоны WhatsApp. <code>POST /api/v1/templates/sync</code>: подтянуть свежие из Meta.</li>
+  <li><code>GET /api/v1/media/{id}</code>: скачать файл из входящего.</li>
+</ul>
+<p>Во всех запросах нужен заголовок <code>Authorization: Bearer &lt;ключ API&gt;</code> или <code>X-API-Key: &lt;ключ API&gt;</code>. Предел: 600 запросов в минуту.</p>
+
+<h2 id="errors">Коды ошибок</h2>
+<p>Формат: <code>{"ok": false, "error": "&lt;код&gt;", "meta_code": &lt;число или null&gt;}</code>. Тексты ошибок Meta мы наружу не отдаём.</p>
+<div class="tbl"><table>
+  <tr><th>HTTP</th><th>error</th><th>Что значит</th></tr>
+  <tr><td>401</td><td><code>unauthorized</code></td><td>Ключ неверный или отозван</td></tr>
+  <tr><td>402</td><td><code>api_locked</code></td><td>Доступ к API не открыт или не оплачен</td></tr>
+  <tr><td>404</td><td><code>account_not_found</code></td><td>Такого аккаунта нет, или он не ваш</td></tr>
+  <tr><td>409</td><td><code>window_closed</code></td><td>Прошло больше 24 часов. Нужен шаблон</td></tr>
+  <tr><td>409</td><td><code>account_disconnected</code></td><td>Канал отключён, подключите его заново</td></tr>
+  <tr><td>422</td><td><code>validation</code> и подобные</td><td>Неверный запрос</td></tr>
+  <tr><td>429</td><td><code>rate_limited</code></td><td>Слишком часто</td></tr>
+  <tr><td>502</td><td><code>account_token_invalid</code></td><td>Meta отозвала доступ, канал надо подключить заново</td></tr>
+  <tr><td>502</td><td><code>meta_rejected</code></td><td>Meta отказала, причина в <code>meta_code</code></td></tr>
+  <tr><td>502</td><td><code>meta_unavailable</code></td><td>Meta не ответила, повторите</td></tr>
+</table></div>
+
+<h2 id="kelesu">Переход с Kelesu</h2>
+<p>Если ваша автоматизация уже написана под Kelesu, заменить нужно вызовы и приём событий. Соответствие:</p>
+<div class="tbl"><table>
+  <tr><th>В Kelesu</th><th>У нас</th></tr>
+  <tr><td>Получить список чатов <code>external/chats</code></td><td><code>GET /api/v1/conversations</code></td></tr>
+  <tr><td>Сообщения чата <code>external/chats/{id}/messages</code></td><td><code>GET /api/v1/conversations/{id}/messages</code></td></tr>
+  <tr><td>Отправка текста или файла на номер <code>waba/send-by-phone</code></td><td><code>POST /api/v1/send</code>, <code>channel: "wa"</code></td></tr>
+  <tr><td>Ответ в Instagram <code>chats/send</code></td><td><code>POST /api/v1/send</code>, <code>channel: "ig"</code></td></tr>
+  <tr><td>Шаблон на номер <code>templates/send-to-phone</code></td><td><code>POST /api/v1/send</code>, <code>type: "template"</code></td></tr>
+  <tr><td>Список шаблонов</td><td><code>GET /api/v1/templates</code></td></tr>
+  <tr><td>Вебхук с событиями</td><td>Тот же принцип, свои заголовки и подпись (раздел «Принять сообщение»)</td></tr>
+</table></div>
+<p>Лучше принимать сообщения вебхуком, а не опрашивать список чатов: входящее с файлом придёт сразу со ссылкой на него.</p>
+<div class="note"><b>Номер WhatsApp переходит целиком.</b> У одного номера в один момент может быть один подключённый сервис. Когда вы подключаете номер к нам, прежний сервис перестаёт получать его сообщения. Заранее спросите у него, как переносятся ваши шаблоны, и выбирайте для переключения тихое время. У Instagram правила мягче: по документации Meta сообщения получают все подключённые приложения. Мы рекомендуем сначала подключить Instagram к нам рядом с прежним сервисом, убедиться, что сообщения приходят к обоим, и только потом отключать старый.</div>
+
+<h2 id="limits">Чего у нас нет</h2>
+<p>Чтобы вы знали это до начала работы:</p>
+<ul>
+  <li>Индикатора «печатает…» для клиента нет.</li>
+  <li>Файл для отправки загружается не нам, а по вашей https-ссылке (<code>media.link</code>).</li>
+  <li>В списке сообщений чата файлы отмечены признаком <code>has_media</code>. Сам файл приходит вебхуком, в <code>media.url</code>.</li>
+</ul>
+
+<h2>Помощь</h2>
+<p>Написать нам: <a href="https://wa.me/77076677666">WhatsApp +7 707 667 76 66</a> или <a href="mailto:admin@bastyk.kz">admin@bastyk.kz</a>.</p>
+</main>
+</body>
+</html>
